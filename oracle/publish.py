@@ -94,7 +94,7 @@ def write_site_data(bundle: dict, out_dir: Path, races=None, results_dir: Path |
     for key, page in bundle["races"].items():
         (data / "races" / f"{key}.json").write_text(json.dumps(page))
     index = sorted(({"key": k, "season": p["season"], "round": p["round"], "race": p["race"],
-                     "date": p["date"], "kind": p["kind"]} for k, p in bundle["races"].items()),
+                     "date": p["date"], "circuit": p.get("circuit"), "kind": p["kind"]} for k, p in bundle["races"].items()),
                    key=lambda r: (r["season"], r["round"]), reverse=True)
     (data / "races.json").write_text(json.dumps(index))
 

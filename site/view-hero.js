@@ -2,10 +2,46 @@
 // then the last race and how it went.
 
 import { circuitFigure } from "./circuits.js";
-import { colour, venue } from "./names.js";
+import { bindLongPress, sfx } from "./fx.js";
+import { colour, teamName, venue } from "./names.js";
 import { forecastCard, shareCard } from "./share.js";
-import { $, esc, fmtDate, fmtInstant, fmtStamp, getJSON, ordinal, pct, reduceMotion, store, toInstant, tower, whole } from "./ui.js";
+import { stage } from "./stage3d.js";
+import { $, drv, esc, fmtDate, fmtInstant, fmtStamp, getJSON, ordinal, pct, reduceMotion, store, toInstant, tower, whole } from "./ui.js";
 import { pickPanel } from "./view-picks.js";
+
+/** Renders 3 glowing radial-arc probability spotlight cards for the top-3 contenders. */
+function contenderCards(predictions) {
+  const top3 = (predictions || []).slice(0, 3);
+  if (!top3.length) return "";
+  const C = 163.36; // 2 * PI * 26
+  return `<div class="contenders" aria-label="Top three contenders">
+    ${top3.map((p, i) => {
+      const col = colour(p.team);
+      const off = (C * (1 - Math.min(1, p.p))).toFixed(1);
+      const rankTag = i === 0 ? "FAVOURITE" : i === 1 ? "2ND CHANCE" : "3RD CHANCE";
+      return `<article class="ct-card ${i === 0 ? "is-lead" : ""}" style="--team:${col}">
+        <div class="ct-top">
+          <span class="ct-rank">${rankTag}</span>
+          ${p.grid ? `<span class="ct-grid num">GRID P${p.grid}</span>` : ""}
+        </div>
+        <div class="ct-body">
+          <div class="ct-arc">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <circle class="ct-track" cx="32" cy="32" r="26"/>
+              <circle class="ct-ring" cx="32" cy="32" r="26" stroke="${col}" style="stroke-dasharray:${C};stroke-dashoffset:${off}"/>
+            </svg>
+            <b class="ct-pct num">${pct(p.p)}</b>
+          </div>
+          <div class="ct-info">
+            ${drv(p.driver_id, p.driver, "ct-code")}
+            <span class="ct-team">${esc(teamName(p.team))}</span>
+            ${p.podium != null ? `<span class="ct-pod num">PODIUM <b>${pct(p.podium)}</b></span>` : ""}
+          </div>
+        </div>
+      </article>`;
+    }).join("")}
+  </div>`;
+}
 
 /* ---------- hero ---------- */
 export const mapFor = (circuit, caption) => circuitFigure(store.circuits, circuit, caption);
@@ -28,14 +64,28 @@ export function bindShare(el, forecast) {
 // Five red lights, then lights out: the bars on the tower grow as the lights go out.
 export function startLights(el, onGo) {
   const lights = el.querySelector(".lights");
-  const done = () => { lights.classList.add("done"); lights.querySelectorAll(".light").forEach((l) => l.classList.remove("on")); onGo(); };
+  const done = () => {
+    lights.classList.add("done");
+    lights.querySelectorAll(".light").forEach((l) => l.classList.remove("on"));
+    sfx.lightsOut();
+    stage.triggerPulse("#e10600");
+    onGo();
+  };
   if (!lights || reduceMotion()) { lights?.classList.add("done"); onGo(); return; }
   const bulbs = [...lights.querySelectorAll(".light")];
+  lights.classList.remove("done");
+  bulbs.forEach((l) => l.classList.remove("on"));
   let i = 0, timer = null, finished = false;
   const finish = () => { if (finished) return; finished = true; clearTimeout(timer); window.removeEventListener("pointerdown", finish); window.removeEventListener("keydown", finish); done(); };
   const step = () => {
-    if (i < bulbs.length) { bulbs[i++].classList.add("on"); timer = setTimeout(step, 260); }
-    else timer = setTimeout(finish, 650);
+    if (i < bulbs.length) {
+      bulbs[i].classList.add("on");
+      sfx.light(i);
+      i++;
+      timer = setTimeout(step, 260);
+    } else {
+      timer = setTimeout(finish, 650);
+    }
   };
   window.addEventListener("pointerdown", finish, { once: true });
   window.addEventListener("keydown", finish, { once: true });
@@ -73,7 +123,8 @@ export function provisionalPanel(pv) {
     </div>
     <p class="why">${whyLine(pv.predictions)}</p>
     <p class="prov-note">${esc(pv.note)} Not scored; the real forecast replaces them after qualifying.</p>
-    ${pv.stage === "form" ? `<p class="form-key" aria-hidden="true"><span>Last five finishes, oldest first</span><b><i class="w">1</i> win</b><b><i class="pd">3</i> podium</b><b><i class="out">R</i> retired</b></p>` : ""}`;
+    ${pv.stage === "form" ? `<p class="form-key" aria-hidden="true"><span>Last five finishes, oldest first</span><b><i class="w">1</i> win</b><b><i class="pd">3</i> podium</b><b><i class="out">R</i> retired</b></p>` : ""}
+    ${contenderCards(pv.predictions)}`;
   box.append(tower(pv.predictions, { animate: true, form: pv.stage === "form" }));
   return box;
 }
@@ -105,31 +156,74 @@ export function countdown(el, target, label) {
   tick();
 }
 
-export async function renderHero(forecast, record) {
-  const el = $("#forecast");
+export async function renderHero(forecast, record, meta = null) {
+  const el = $("#forecast-body") || $("#forecast");
   if (forecast.status === "open") {
     const r = forecast.race;
-    const map = mapFor(r.circuit, "Start/finish in red");
+    const active = store.activeGP;
+    const showNextMap = active?.state === "NEXT" && active.circuit && active.race !== r.race;
+    const map = showNextMap
+      ? mapFor(active.circuit, `Next up: R${active.round || ""} ${active.race}`)
+      : mapFor(r.circuit, "Start/finish in red");
+    const nextBanner = showNextMap
+      ? `<div class="last-result-pill" style="margin-bottom:.85rem">
+          <span class="lrp-tag">NEXT UP · R${active.round || ""}</span>
+          <b>${esc(active.race)}</b>
+          <span>${active.date ? fmtDate(active.date) : "Upcoming"} · Forecast locks after qualifying</span>
+        </div>`
+      : "";
+    const last = record?.latest;
+    const lastStrip = last
+      ? `<div class="last-result-pill">
+          <span class="lrp-tag">LAST RACE · R${last.round}</span>
+          <b>${esc(last.race)}</b>
+          <span>Winner: <b class="${last.hit ? "flag-green" : "flag-yellow"}">${esc(last.winner)}</b> (${pct(last.p_winner)} pre-race)</span>
+          <a href="#race-${last.season}-${last.round}">Inspect ›</a>
+        </div>`
+      : "";
     el.innerHTML = `
+      ${nextBanner}
       <div class="hero-top ${map ? "" : "nomap"}">
         <div>
+          <p class="eyebrow">${esc(venue(r))} · ${r.season}</p>
           <div class="lights" aria-hidden="true">${'<span class="light"></span>'.repeat(5)}</div>
           <h1>${esc(r.race)}</h1>
-          <p class="sub"><span class="tag">Live</span><strong>${esc(forecast.predictions[0].driver)}</strong> is the favourite at ${whole(forecast.predictions[0].p)}.
+          <p class="sub"><span class="tag">Live</span><strong>${esc(forecast.predictions[0].driver)}</strong> leads the win forecast at <strong>${pct(forecast.predictions[0].p)}</strong> (starting P${forecast.predictions[0].grid}).
           Race day is ${fmtDate(r.date)}.</p>
-          <span class="stamp">Frozen ${fmtStamp(forecast.made_at)} from the qualifying grid. Fingerprint <code>${forecast.hash.slice(0, 12)}</code></span>
-          ${SHARE_BTN}
+          <span class="stamp">Frozen ${fmtStamp(forecast.made_at)} from official qualifying. Fingerprint <code>${forecast.hash.slice(0, 12)}</code></span>
+          <div class="hero-actions">
+            ${SHARE_BTN}
+            <button type="button" class="hold-btn" id="replay-lights" data-cursor="HOLD">
+              <svg class="hold-ring" viewBox="0 0 42 42" aria-hidden="true">
+                <circle class="hold-bg" cx="21" cy="21" r="18"/>
+                <circle class="hold-prog" cx="21" cy="21" r="18"/>
+              </svg>
+              <span>Hold · Replay lights</span>
+            </button>
+          </div>
         </div>
-        ${map}
-      </div>`;
-    const t = tower(forecast.predictions, { animate: true, hold: true, fromGrid: true });
-    el.append(t);
+        ${map ? `<div class="circuit-card">${map}</div>` : ""}
+      </div>
+      ${contenderCards(forecast.predictions)}`;
+    let t = tower(forecast.predictions, { animate: true, hold: true, fromGrid: true });
+    const towerSlot = document.createElement("div");
+    towerSlot.append(t);
+    el.append(towerSlot);
+    if (lastStrip) el.insertAdjacentHTML("beforeend", lastStrip);
     el.append(pickPanel(forecast, record));
     startLights(el, () => t.release());
+    bindLongPress($("#replay-lights", el), () => {
+      t = tower(forecast.predictions, { animate: true, hold: true, fromGrid: true });
+      towerSlot.replaceChildren(t);
+      startLights(el, () => t.release());
+    });
     bindShare(el, forecast);
     return;
   }
-  const next = forecast.next_race;
+  // Always resolve next_race against live client date using meta.schedule so the hero never lags on a past race
+  const todayISO = new Date().toISOString().slice(0, 10);
+  const calNext = Array.isArray(meta?.schedule) ? meta.schedule.find((r) => r.date >= todayISO) : null;
+  const next = calNext || forecast.next_race;
   const nextMap = next ? mapFor(next.circuit, "") : "";
   const quali = next && toInstant(next.quali_date, next.quali_time);
   const raceAt = next && toInstant(next.date, next.time);

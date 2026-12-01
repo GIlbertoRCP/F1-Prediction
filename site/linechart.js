@@ -47,24 +47,41 @@ export function lineChart(container, series, xLabels, { unit = "points", firstIs
     "aria-label": `Cumulative ${unit} after each round. Use the arrow keys to move between rounds.` });
   wrap.append(svg);
 
+  // Gradient area fill for the leading curve
+  const gradId = `lcg-${Math.random().toString(36).slice(2, 8)}`;
+  const defs = el("defs", {}, svg);
+  if (series[0]) {
+    const grad = el("linearGradient", { id: gradId, x1: "0", y1: "0", x2: "0", y2: "1" }, defs);
+    el("stop", { offset: "0%", "stop-color": series[0].color, "stop-opacity": "0.24" }, grad);
+    el("stop", { offset: "100%", "stop-color": series[0].color, "stop-opacity": "0.0" }, grad);
+  }
+
   for (let v = 0; v <= top; v += step) {
-    el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: "var(--rule)", "stroke-width": 1 }, svg);
+    el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: "var(--rule)", "stroke-width": 1, ...(v > 0 ? { "stroke-dasharray": "3 4" } : {}) }, svg);
     const t = el("text", { x: m.l - 8, y: y(v) + 4, "text-anchor": "end", class: "lc-tick" }, svg);
     t.textContent = show1(v);
   }
   const every = Math.ceil(n / 12);
   xLabels.forEach((lab, i) => {
     if ((i === 0 && !firstIsData) || (i % every && i !== n)) return;
+    el("line", { x1: x(i), x2: x(i), y1: H - m.b, y2: H - m.b + 4, stroke: "var(--rule-strong)", "stroke-width": 1 }, svg);
     const t = el("text", { x: x(i), y: H - 8, "text-anchor": "middle", class: "lc-tick" }, svg);
     t.textContent = lab;
   });
 
   // the lines and their end labels sweep in left to right the first time the chart is on screen (see .lc-lines)
   const lines = el("g", { class: "lc-lines" }, svg);
-  series.forEach((s) => {
+  if (series[0] && n > 0) {
+    const s0 = series[0];
+    const lineD = s0.values.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join("");
+    const areaD = `${lineD}L${x(n).toFixed(1)} ${y(0).toFixed(1)}L${x(0).toFixed(1)} ${y(0).toFixed(1)}Z`;
+    el("path", { d: areaD, fill: `url(#${gradId})`, class: "lc-area" }, lines);
+  }
+  series.forEach((s, idx) => {
     const d = s.values.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join("");
-    el("path", { d, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round",
+    el("path", { d, fill: "none", stroke: s.color, "stroke-width": idx === 0 ? 2.8 : 2, "stroke-linejoin": "round", "stroke-linecap": "round",
       ...(s.dash ? { "stroke-dasharray": s.dash } : {}) }, lines);
+    el("circle", { cx: x(n).toFixed(1), cy: y(s.values[n]).toFixed(1), r: idx === 0 ? 4.5 : 3.2, fill: s.color, stroke: "#07080b", "stroke-width": 1.5 }, lines);
   });
 
   // direct labels on the four leaders, nudged apart
@@ -85,15 +102,21 @@ export function lineChart(container, series, xLabels, { unit = "points", firstIs
     io.observe(svg);
   }
 
-  const cross = el("line", { y1: m.t, y2: H - m.b, stroke: "var(--ink)", "stroke-width": 1, opacity: 0 }, svg);
+  const cross = el("line", { y1: m.t, y2: H - m.b, stroke: "var(--red-text)", "stroke-width": 1.2, "stroke-dasharray": "3 3", opacity: 0 }, svg);
+  const hoverDots = series.map((s) => el("circle", { r: 4.5, fill: s.color, stroke: "#fff", "stroke-width": 1.6, opacity: 0 }, svg));
   const tip = html("div", "lc-tip", null, wrap);
   tip.hidden = true;
   let at = n;
   const show = (i) => {
     at = Math.max(0, Math.min(n, i));
     cross.setAttribute("x1", x(at)); cross.setAttribute("x2", x(at)); cross.setAttribute("opacity", 1);
+    series.forEach((s, idx) => {
+      hoverDots[idx].setAttribute("cx", x(at));
+      hoverDots[idx].setAttribute("cy", y(s.values[at]));
+      hoverDots[idx].setAttribute("opacity", 1);
+    });
     tip.textContent = "";
-    html("div", "lc-tip-head", xLabels[at], tip);
+    html("div", "lc-tip-head", xLabels[at] ? `ROUND ${xLabels[at]}` : "START", tip);
     series.map((s) => ({ s, v: s.values[at] })).sort((a, b) => b.v - a.v).forEach(({ s, v }) => {
       const row = html("div", "lc-tip-row", null, tip);
       const k = el("svg", { width: 16, height: 8, "aria-hidden": "true" });
@@ -106,7 +129,7 @@ export function lineChart(container, series, xLabels, { unit = "points", firstIs
     const left = (x(at) / W) * wrap.clientWidth;
     tip.style.left = `${Math.min(left + 12, wrap.clientWidth - tip.offsetWidth - 4)}px`;
   };
-  const hide = () => { cross.setAttribute("opacity", 0); tip.hidden = true; };
+  const hide = () => { cross.setAttribute("opacity", 0); hoverDots.forEach((d) => d.setAttribute("opacity", 0)); tip.hidden = true; };
   svg.addEventListener("pointermove", (ev) => {
     const r = svg.getBoundingClientRect();
     show(Math.round((((ev.clientX - r.left) / r.width) * W - m.l) / ((W - m.l - m.r) / n)));

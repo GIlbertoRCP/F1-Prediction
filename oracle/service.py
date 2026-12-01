@@ -141,6 +141,11 @@ def build_bundle(results_dir: Path, pred_dir: Path, now: dt.datetime | None = No
                     "hash": rec["hash"], "predictions": with_codes(rec["predictions"], codes), "simulator": rec.get("simulator"),
                     "next_race": next_race(schedule, today)}
     latest = all_rows[-1] if all_rows else None
+    latest_pub = {**_public(latest), "circuit": circuits.get((latest["season"], latest["round"]))} if latest else None
+
+    # Current season calendar so the frontend can track the active GP window even between publishes
+    cur_season = max((r["season"] for r in schedule), default=now.year)
+    season_cal = [r for r in schedule if r["season"] == cur_season]
 
     # per-race detail (live record wins over the backtest record for the same race)
     records = {(r["season"], r["round"]): r for r in backtest}
@@ -167,8 +172,10 @@ def build_bundle(results_dir: Path, pred_dir: Path, now: dt.datetime | None = No
             "generated_at": now.isoformat(timespec="seconds"),
             "model": engine.MODEL_NAME, "model_version": engine.model_version(),
             "data_through": {"season": races[-1].season, "round": races[-1].round,
-                             "race": races[-1].name, "date": races[-1].date} if races else None,
+                             "race": races[-1].name, "date": races[-1].date,
+                             "circuit": circuits.get(races[-1].key)} if races else None,
             "live_log": {"records": len(live), "chain_ok": chain_ok, "detail": chain_msg},
+            "schedule": season_cal,
         },
         "forecast": forecast,
         "track_record": {
@@ -178,7 +185,7 @@ def build_bundle(results_dir: Path, pred_dir: Path, now: dt.datetime | None = No
             "calibration": cal,
             "reference": ({"slot_prior_logloss": slot_prior_logloss(
                 races, {(r["season"], r["round"]) for r in bt_rows})} if bt_rows else None),
-            "latest": _public(latest) if latest else None,
+            "latest": latest_pub,
             "races": [_public(r) for r in all_rows],
         },
         "races": race_pages,

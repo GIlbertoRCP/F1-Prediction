@@ -1,7 +1,9 @@
 // Every race, by season; a row opens the forecast against the result. #race-YYYY-RR opens one directly.
 
+import { sfx } from "./fx.js";
 import { colour } from "./names.js";
-import { $, esc, fmtDate, fmtStamp, getJSON, pageCache, tower, whole } from "./ui.js";
+import { stage } from "./stage3d.js";
+import { $, esc, fmtDate, fmtStamp, getJSON, pageCache, store, tower, whole } from "./ui.js";
 
 /* ---------- race browser ---------- */
 export function renderRaces(index, tr) {
@@ -10,18 +12,43 @@ export function renderRaces(index, tr) {
   const seasons = [...new Set(index.map((r) => r.season))].sort((a, b) => b - a);
   sel.innerHTML = seasons.map((s) => `<option>${s}</option>`).join("");
   const list = $("#race-list");
+  let summaryEl = document.getElementById("race-season-summary");
+  if (!summaryEl && list) {
+    summaryEl = document.createElement("div");
+    summaryEl.id = "race-season-summary";
+    list.before(summaryEl);
+  }
   const draw = () => {
     const season = Number(sel.value);
+    const seasonRaces = index.filter((r) => r.season === season).sort((a, b) => b.round - a.round);
+    // Compute season summary strip: total rounds, winners breakdown, model hit rate
+    if (summaryEl) {
+      const scored = seasonRaces.map((r) => settled[r.key]).filter(Boolean);
+      const winCounts = {};
+      for (const s of scored) winCounts[s.winner] = (winCounts[s.winner] || 0) + 1;
+      const topWinners = Object.entries(winCounts).sort((a, b) => b[1] - a[1]);
+      const hits = scored.filter((s) => s.hit).length;
+      summaryEl.innerHTML = scored.length
+        ? `<div class="ra-summary">
+            <div class="ra-sum-stats">
+              <span><b>${seasonRaces.length}</b> ROUNDS</span>
+              <span><b>${topWinners.length}</b> WINNERS</span>
+              <span>FAVOURITE WON <b>${hits}/${scored.length}</b> (${Math.round((hits / scored.length) * 100)}%)</span>
+            </div>
+            <div class="ra-winners">${topWinners.map(([w, n]) => `<span class="ra-wchip"><b>${esc(w)}</b><i class="num">${n}W</i></span>`).join("")}</div>
+          </div>`
+        : "";
+    }
     list.innerHTML = "";
-    index.filter((r) => r.season === season).sort((a, b) => b.round - a.round).forEach((r) => {
+    seasonRaces.forEach((r) => {
       const s = settled[r.key];
       const li = document.createElement("li");
       li.id = `race-${r.key}`;
       const call = s ? `${s.pick} ${whole(s.pick_p)}` : "Forecast open";
       const res = !s ? `<span class="res">Open</span>`
-        : s.hit ? `<span class="res hit">Called it</span>` : `<span class="res miss">${esc(s.winner)} won</span>`;
+        : s.hit ? `<span class="res hit">${esc(s.winner)} · Called it</span>` : `<span class="res miss">${esc(s.winner)} won</span>`;
       li.innerHTML = `<button class="race-row" aria-expanded="false">
-        <span class="date">${fmtDate(r.date, { day: "numeric", month: "short" })}</span>
+        <span class="date"><b class="rr-rd">R${r.round}</b> ${fmtDate(r.date, { day: "numeric", month: "short" })}</span>
         <span class="name">${esc(r.race)}</span>
         <span class="call">${esc(call)}</span>${res}<span class="chev" aria-hidden="true">▸</span></button>`;
       const btn = $("button", li);
@@ -29,9 +56,17 @@ export function renderRaces(index, tr) {
         const open = btn.getAttribute("aria-expanded") === "true";
         btn.setAttribute("aria-expanded", String(!open));
         const existing = $(".detail", li);
-        if (open) { existing.remove(); return; }
+        if (open) { existing.remove(); sfx.tick(540); return; }
         const page = pageCache[r.key] ||= await getJSON(`data/races/${r.key}.json`);
         li.append(detail(page));
+        sfx.pulse(480);
+        const cid = page.circuit || page.race?.circuit;
+        if (cid && store.circuits?.[cid]) {
+          const colors = (page.predictions || []).slice(0, 5).map((p) => colour(p.team));
+          stage.setCircuit(store.circuits[cid], colors, cid);
+          const pill = $("#hud-circuit");
+          if (pill) pill.textContent = `${page.season} ${page.race}`.toUpperCase();
+        }
       };
       list.append(li);
     });

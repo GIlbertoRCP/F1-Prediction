@@ -1,13 +1,13 @@
 # Keeps the Oracle current without anyone running commands:
 #   fetch results -> freeze the forecast once qualifying is done -> rebuild site/data -> commit -> deploy.
-# Runs every three hours from Friday to Monday (UTC), which covers every qualifying session,
-# so a forecast is frozen within three hours of the grid being set. It never edits an existing
-# forecast (see oracle/store.py) and refuses to log one after the race has started.
+# Runs every 30 minutes from Thursday to Monday (UTC) on race weekends (gated by the cheap calendar check),
+# so forecasts freeze promptly after qualifying and race results land quickly after the checkered flag.
+# It never edits an existing forecast (see oracle/store.py) and refuses to log one after the race has started.
 name: update-oracle
 
 on:
   schedule:
-    - cron: "17 */3 * * 5,6,0,1"
+    - cron: "*/30 * * * 4,5,6,0,1"
   workflow_dispatch:
   push:
     branches: [main]
@@ -40,9 +40,9 @@ jobs:
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import csv, datetime as dt, os
           today = dt.datetime.now(dt.timezone.utc).date()
-          near = any(-2 <= (dt.date.fromisoformat(r["date"]) - today).days <= 3
+          near = any(-2 <= (dt.date.fromisoformat(r["date"]) - today).days <= 4
                      for r in csv.DictReader(open("data/results/schedule.csv")) if r["date"])
-          run = os.environ["EVENT"] != "schedule" or near or today.weekday() == 0
+          run = os.environ["EVENT"] != "schedule" or near or (today.weekday() == 0 and dt.datetime.now(dt.timezone.utc).hour == 6 and dt.datetime.now(dt.timezone.utc).minute < 30)
           print(f"run={'true' if run else 'false'}")
           PY
         env:

@@ -15,7 +15,7 @@ export const pct = (p) => (p < 0.005 ? "<1%" : p < 0.1 ? `${(p * 100).toFixed(1)
 export const titlePct = (p) => (p >= 0.995 ? `${Math.min(99.9, p * 100).toFixed(1)}%` : p >= 0.1 ? `${Math.round(p * 100)}%` : p >= 0.001 ? `${(p * 100).toFixed(1)}%` : "<0.1%");
 export const shownTitle = (r) => (r.title >= 0.001 ? r.title : 0);   // odds that display as "<0.1%" rank by expected points
 export const whole = (p) => `${Math.round(p * 100)}%`;
-export const getJSON = (path) => fetch(path).then((r) => { if (!r.ok) throw new Error(`${path}: ${r.status}`); return r.json(); });
+export const getJSON = (path) => fetch(path, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(`${path}: ${r.status}`); return r.json(); });
 export const shared = {};
 export const getShared = (path) => (shared[path] ||= getJSON(path));   // one download for files several sections read
 export const fmtDate = (iso, opts = { day: "numeric", month: "short", year: "numeric" }) =>
@@ -44,16 +44,22 @@ export function tower(predictions, { winnerId = null, limit = 10, animate = fals
   ol.className = "tower" + (animate ? " animate" : "") + (form ? " withform" : "");
   const max = Math.max(...predictions.map((p) => p.p));
   const draw = (rows) => {
-    ol.innerHTML = rows.map((p, i) => `
+    ol.innerHTML = rows.map((p, i) => {
+      const wWin = ((p.p / max) * 100).toFixed(2);
+      const podHtml = p.podium != null
+        ? `<span class="fill-podium" data-w="${(p.podium * 100).toFixed(1)}" title="Podium chance: ${pct(p.podium)}"></span>`
+        : "";
+      return `
       <li class="${i === 0 ? "lead" : ""} ${p.driver_id === winnerId ? "winner" : ""}" style="--team:${colour(p.team)}">
         <span class="rk">${i + 1}</span>
         <span class="tick" style="background:${colour(p.team)}"></span>
         ${drv(p.driver_id, p.driver, "code")}
         ${form ? formStrip(p.recent) : `<span class="grid">${p.grid ? "P" + p.grid : ""}</span>`}
-        <span class="track"><span class="fill" data-w="${(p.p / max) * 100}"></span></span>
-        <span class="pct num">${pct(p.p)}</span>
-      </li>`).join("");
-    const fills = ol.querySelectorAll(".fill");
+        <span class="track">${podHtml}<span class="fill" data-w="${wWin}"></span></span>
+        <span class="pct num">${pct(p.p)}${p.podium != null ? `<small class="pod-sub">POD ${pct(p.podium)}</small>` : ""}</span>
+      </li>`;
+    }).join("");
+    const fills = ol.querySelectorAll(".fill, .fill-podium");
     const set = () => fills.forEach((f) => (f.style.width = f.dataset.w + "%"));
     ol._set = set;
     if (hold) return;

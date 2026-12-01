@@ -1,0 +1,601 @@
+/* ==========================================================================
+   AUTOMATA F1 — ARCHITECTURAL CAD × PIT-WALL INSTRUMENT HYBRID DESIGN SYSTEM
+   85% Pure Orano Architectural CAD + 15% McLaren ATLAS Hardware Instruments:
+     - Zero vibecode clichés: no neon box-shadow glows, no CRT scanlines,
+       no HUD corner brackets, no radial cursor-hover spotlight sheens,
+       no muddy gradient-washed team cards, no nested frosted-glass boxes.
+     - Open obsidian drafting space (#050608) divided by crisp 1px structural
+       hairlines, frameless left jump-rail, light wide-tracked editorial
+       titles, Swiss timetable tables, and surgical #ffd23f signal notches.
+     - Recessed dead-flat #080a0d hardware display wells strictly for live
+       visual instruments (maps, traces, charts) + tactile 1px switch tracks.
+   ========================================================================== */
+
+:root {
+  --paper: #050608;
+  --ink: #f3f4f6;
+  --slate: #9ca5b4;
+  --rule: rgba(255, 255, 255, 0.095);
+  --rule-strong: rgba(255, 255, 255, 0.20);
+  --signal: #ffd23f;
+  --well: #080a0d;
+  --well-border: rgba(255, 255, 255, 0.13);
+}
+
+body {
+  background: var(--paper);
+}
+
+/* ---------- 1. Strip All Vibecode Effects ---------- */
+.stage-scanlines,
+.hud-corners {
+  display: none !important;
+}
+
+.hq-card::before,
+.dt-panel::before,
+.dt-mcard::before,
+.garage-card::before,
+.ct-card::before,
+.ov-card::before,
+.duel-pod::before,
+.style-kpi::before {
+  display: none !important;
+}
+
+#rail-progress,
+.rail-stop.active .rs-tick,
+.lr-prog,
+.hq-chip.active,
+.dt-badge,
+.dt-kbar i,
+.dt-htrack i,
+.dt-microbars .mb-hit,
+.dt-microbars .mb-dnf,
+.lm-svg,
+.dom-svg,
+.sc-watch-dot,
+.pulse-dot,
+.circuit .car {
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+/* Clean neutral vignette — lets the 3D wireframe stage breathe with zero colored spotlight haze */
+.stage-vignette {
+  background: radial-gradient(ellipse at center, rgba(5, 6, 8, 0.18) 28%, rgba(5, 6, 8, 0.86) 100%) !important;
+}
+.deck-cad-grid i {
+  background: rgba(255, 255, 255, 0.042);
+}
+
+/* ---------- 2. Cohesive Architectural & Technical Typography ---------- */
+.hq-king b,
+.hq-fo-drv b,
+.hq-bar-row b,
+.hq-st-drv,
+.dt-hero-id h3,
+.dt-hero-rank b,
+.dt-kv-row b,
+.dt-mv,
+.dt-badge,
+.gc-name b,
+.gc-pts b,
+.ssr-id,
+.mc-code,
+.h2h-side b,
+.h2h-vs-badge,
+.sim-pod-meta strong,
+.rwt-code,
+.rpf-code,
+.ov-title,
+.lastrace-title {
+  font-family: var(--text) !important;
+  font-style: normal !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.deck-panel h1,
+.deck-panel > h2,
+.hub-head h2,
+.hq-cmd-left h1 {
+  font-family: var(--text) !important;
+  font-weight: 300 !important;
+  letter-spacing: .19em !important;
+  text-transform: uppercase;
+  color: #f6f7f9 !important;
+}
+.deck-panel > h2::before,
+.hub-head h2::before {
+  width: 3px;
+  height: .72em;
+  background: var(--signal);
+}
+
+/* ---------- 3. Precision 2px Oscilloscope Hairline Pace Meters ---------- */
+.hq-pace-bar,
+.hq-bar-track,
+.ssr-bar,
+.sn-mini-bar,
+.gc-total-bar,
+.ir-bar {
+  height: 2px !important;
+  border: 0 !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  overflow: visible !important;
+}
+.hq-pace-bar i,
+.hq-bar-track i,
+.ssr-bar i,
+.sn-mini-bar i,
+.gc-total-bar i,
+.ir-bar i {
+  position: relative;
+  height: 2px !important;
+  clip-path: none !important;
+  background: var(--team, var(--ink)) !important;
+}
+.hq-pace-bar i::after,
+.hq-bar-track i::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: -2px;
+  width: 6px;
+  height: 6px;
+  background: var(--team, #ffffff);
+}
+
+/* ---------- 4. Top Bar, Bottom Rail & Frameless Left Jump-Rail (Orano CAD) ---------- */
+.hud-top {
+  background: rgba(5, 6, 8, 0.88) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+.hud-center {
+  background: transparent !important;
+  border: 0 !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.14) !important;
+  padding: .2rem 1.2rem !important;
+}
+.hud-counter { color: var(--signal) !important; }
+.hud-btn {
+  background: rgba(10, 12, 17, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+  color: rgba(235, 238, 244, 0.86) !important;
+}
+.hud-btn:hover {
+  border-color: rgba(255, 255, 255, 0.42) !important;
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+.hud-top .hud-btn-accent {
+  background: #ffffff !important;
+  border-color: #ffffff !important;
+  color: #050608 !important;
+  box-shadow: inset 3px 0 0 var(--signal) !important;
+}
+.hud-top .hud-btn-accent kbd {
+  color: #050608 !important;
+  background: rgba(5, 6, 8, 0.08) !important;
+  border-color: rgba(5, 6, 8, 0.25) !important;
+}
+.hud-rail {
+  background: rgba(5, 6, 8, 0.92) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+#rail-progress { background: var(--signal) !important; }
+.rail-stop.active .rs-tick { border-color: var(--signal) !important; background: var(--signal) !important; }
+.rail-stop.active .rs-code { color: var(--signal) !important; }
+
+/* Frameless floating architectural Left Jump-Rail */
+.left-rail {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  border: 0 !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.14) !important;
+  padding: .2rem 0 .2rem 1rem !important;
+}
+.lr-track {
+  left: -1px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.10);
+}
+.lr-prog { background: var(--signal) !important; width: 2px; }
+.lr-btn {
+  background: transparent !important;
+  border-left: 0 !important;
+  color: #848d9e;
+  padding: .3rem .25rem !important;
+}
+.lr-btn:hover { color: #f3f4f6 !important; background: transparent !important; padding-left: .4rem !important; }
+.lr-btn.active {
+  background: transparent !important;
+  color: #ffffff !important;
+  border-left: 0 !important;
+  position: relative;
+}
+.lr-btn.active::before {
+  content: "";
+  position: absolute;
+  left: -1.06rem;
+  top: 50%;
+  width: 7px;
+  height: 2px;
+  background: var(--signal);
+  transform: translateY(-50%);
+}
+.lr-top {
+  color: #9ca5b4 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+
+/* ---------- 5. Open Zero-Box Drafting Stage & Hairline Divisions (85% A) ---------- */
+.deck-panel {
+  background: rgba(5, 6, 8, 0.58) !important;
+  backdrop-filter: blur(4px) !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: none !important;
+  padding: 2rem 2.2rem 3rem !important;
+}
+.deck-panel::before,
+.deck-panel::after {
+  display: none !important;
+}
+
+.station-kicker {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 0 .85rem 0 !important;
+  margin-bottom: 1.4rem !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+  display: flex;
+  width: 100%;
+}
+.sk-num { color: var(--signal) !important; }
+.sk-tag { color: #8c95a6 !important; }
+
+/* De-box structural wrappers into crisp open hairline sections */
+.hq-command-hero,
+.hq-card,
+.hq-faceoff,
+.dt-hero,
+.sn-spot-card,
+.garage-card,
+.livebox,
+.tel-strip,
+.tel-board,
+.mate-card,
+.h2h-vs-banner,
+.h2h-tel-box,
+.ra-summary,
+.crn-card,
+.rp-screen {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.11) !important;
+  border-radius: 0 !important;
+}
+
+.hq-command-hero {
+  border-top: 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.11) !important;
+  padding: .35rem 0 1.75rem 0 !important;
+  gap: 2.2rem !important;
+}
+.hq-live-badge {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  color: #9ca5b4 !important;
+  letter-spacing: .16em;
+}
+.hq-live-badge .pulse-dot { background: var(--signal); animation: none !important; }
+
+/* Connected Horizontal Hairline KPI Ledger Strips */
+.hq-kings,
+.dt-micro-grid,
+.contenders,
+.sim-pod-grid,
+.tiles {
+  gap: 0 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.11);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+  margin-bottom: 1.5rem;
+}
+.hq-king,
+.dt-mcard,
+.ct-card,
+.sim-pod-card,
+.tile {
+  background: transparent !important;
+  border: 0 !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.09) !important;
+  padding: 1.1rem 1.35rem !important;
+  box-shadow: none !important;
+}
+.hq-king:last-child,
+.dt-mcard:last-child,
+.ct-card:last-child,
+.sim-pod-card:last-child,
+.tile:last-child {
+  border-right: 0 !important;
+}
+.hq-king b,
+.dt-mv {
+  font-weight: 300 !important;
+  letter-spacing: .04em;
+  color: #f6f7f9;
+}
+
+/* Front-Row Faceoff — dead-flat matte ledger, zero teal gradient wash */
+.hq-faceoff {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.11) !important;
+  padding: 1.15rem 0 !important;
+  margin-bottom: 1.5rem;
+}
+.hq-fo-vs { color: #8c95a6 !important; }
+.hq-fo-grid { gap: 0 !important; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.hq-fo-cell {
+  background: transparent !important;
+  border: 0 !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: .85rem 1.15rem !important;
+}
+.hq-fo-cell:last-child { border-right: 0 !important; }
+.hq-fo-drv b { font-weight: 400 !important; letter-spacing: .08em; }
+.hq-fo-pos { background: transparent !important; border: 1px solid rgba(255, 255, 255, 0.22) !important; }
+
+/* Subheaders: clean ruled dividers */
+.pw-subhead,
+.dt-phead {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  padding: .35rem 0 .65rem 0 !important;
+  color: #f3f4f6;
+}
+
+/* Swiss Timetable Tables */
+.hq-card { padding: 1.3rem 0 !important; }
+.hq-bento { gap: 1.6rem 2.6rem !important; }
+.hq-table thead th,
+.simtable thead th {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.24) !important;
+  color: #8c95a6 !important;
+  font-weight: 500;
+}
+.hq-table td,
+.simtable td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.065) !important;
+}
+.hq-table-interactive .hq-drv-row:hover,
+.hq-table-interactive .hq-drv-row.is-open {
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+.hq-pos-pill { background: transparent !important; border: 0 !important; color: #9ca5b4; }
+.hq-pos-pill.p1 { background: var(--signal) !important; color: #050608 !important; }
+
+/* ---------- 6. Hardware-Calibrated Instrument Wells & Switch Tracks (15% B) ---------- */
+
+/* Recessed #080a0d scopes ONLY on live visual maps, traces & charts so SVGs pop cleanly */
+.hq-cmd-right,
+.rp-minimap-lg,
+.rp-wave-wrap,
+.rw-map-stage,
+.atlas-svg,
+.dom-wrap,
+.gg-card,
+.sn-chart-card,
+.dt-panel,
+.wt-wrap,
+.cal-wrap,
+.circuit-card,
+.sim-dist-card,
+.sim-team-card {
+  background: var(--well) !important;
+  backdrop-filter: none !important;
+  border: 1px solid var(--well-border) !important;
+  box-shadow: inset 0 1px 6px rgba(0, 0, 0, 0.55) !important;
+}
+.hq-cmd-right { padding: 1rem 1.2rem !important; }
+.wt-wrap { padding: 1rem 1.2rem !important; }
+.sn-chart-card, .dt-panel, .sim-dist-card, .sim-team-card, .cal-wrap { padding: 1.15rem 1.3rem !important; }
+.circuit-card { border-left: 1px solid var(--well-border) !important; padding: .9rem 1.1rem !important; }
+
+/* Tactile 1px Hardware Switch Tracks for interactive session/mode/tab controls */
+.hq-session-bar,
+.hq-view-tabs,
+.sim-presets,
+.rp-toolbar,
+.pw-bar {
+  background: #090b0f !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.12) !important;
+  padding: .46rem .6rem !important;
+}
+.lm-modes,
+.hub-tabs,
+.seg {
+  background: #090b0f !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+  padding: 2px;
+  gap: 2px;
+}
+.hq-chip:not(.active),
+.hq-vtab:not(.active),
+.sim-pr-btn:not(.active),
+.hub-tabs [role="tab"][aria-pressed="false"],
+.seg button[aria-pressed="false"],
+.lm-mbtn:not(.active) {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: #969fae !important;
+}
+.hq-chip:not(.active):hover,
+.hq-vtab:not(.active):hover,
+.sim-pr-btn:not(.active):hover,
+.hub-tabs [role="tab"][aria-pressed="false"]:hover,
+.seg button[aria-pressed="false"]:hover,
+.lm-mbtn:not(.active):hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+}
+.hq-chip.active,
+.hq-vtab.active,
+.sim-pr-btn.active,
+.hub-tabs [role="tab"][aria-pressed="true"],
+.seg button[aria-pressed="true"],
+.lm-mbtn.active,
+.deck-panel .hud-btn-accent {
+  background: #ffffff !important;
+  color: #050608 !important;
+  border: 1px solid #ffffff !important;
+  box-shadow: inset 4px 0 0 var(--signal) !important;
+}
+.lm-mbtn.active {
+  box-shadow: inset 0 -2px 0 var(--signal) !important;
+}
+
+/* ---------- 7. Circuit Map Scaling & Overflow Safeguards ---------- */
+.lm-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: hidden !important;
+}
+.rp-minimap-lg {
+  overflow: hidden !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.rp-minimap-lg svg.lm-svg {
+  width: 100% !important;
+  height: 100% !important;
+}
+.circuit svg {
+  display: block;
+  width: 100%;
+  max-height: 230px;
+  height: auto;
+  overflow: hidden !important;
+}
+.dom-svg {
+  display: block;
+  width: 100%;
+  max-height: 320px;
+  height: auto;
+}
+.wt-svg {
+  width: 100%;
+  height: 48px;
+  display: block;
+}
+
+/* ---------- 8. Forecast Tower, Contenders & Replay 85/15 Hybrid Unification ---------- */
+.ct-name,
+.tower .rk,
+.tower .code,
+.tower .pct {
+  font-family: var(--text) !important;
+  font-style: normal !important;
+  font-variant-numeric: tabular-nums;
+}
+.ct-name { font-weight: 500 !important; letter-spacing: .06em; }
+.tower {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.11) !important;
+}
+.tower li {
+  padding: .62rem .9rem .62rem 0 !important;
+  min-height: 3.1rem !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+.tower li.lead {
+  min-height: 5.2rem !important;
+  background: rgba(255, 255, 255, 0.025) !important;
+}
+.tower .rk {
+  background: transparent !important;
+  color: #9ca5b4 !important;
+  font-weight: 500 !important;
+  font-size: 1rem !important;
+  margin: 0 !important;
+}
+.tower li.lead .rk {
+  background: var(--signal) !important;
+  color: #050608 !important;
+  font-weight: 700 !important;
+  align-self: center;
+  height: 2.1rem;
+}
+.tower .tick {
+  width: 3px !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+}
+.tower .code { font-weight: 500 !important; letter-spacing: .06em; font-size: 1.25rem !important; }
+.tower li.lead .code { font-size: 1.9rem !important; font-weight: 400 !important; }
+.tower .pct { font-weight: 400 !important; font-size: 1.3rem !important; line-height: 1.05 !important; }
+.tower li.lead .pct { font-size: 2.15rem !important; font-weight: 300 !important; }
+.tower .track {
+  height: 6px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 0 !important;
+}
+.tower li.lead .track { height: 8px !important; }
+.tower .fill {
+  background: var(--team) !important;
+  clip-path: none !important;
+  box-shadow: none !important;
+}
+.tower .fill::after { width: 2px; opacity: 1; }
+.tower .fill-podium { background: color-mix(in srgb, var(--team) 22%, transparent) !important; }
+
+/* Secondary Architectural Hold Button (crisp contrast vs primary white Share Image CTA) */
+.hold-btn {
+  background: rgba(10, 12, 17, 0.78) !important;
+  color: #f3f4f6 !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: none !important;
+}
+.hold-btn:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: var(--signal) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+.hold-bg { stroke: rgba(255, 255, 255, 0.22) !important; }
+.hold-prog { stroke: var(--signal) !important; }
+
+/* Replay Focus Card & Timeline Scrubber — Matte Hardware Polish */
+.rp-focus-card {
+  background: var(--well) !important;
+  border: 1px solid var(--well-border) !important;
+  border-left: 3px solid var(--team, var(--signal)) !important;
+}
+.rp-timeline-wrap {
+  background: var(--well) !important;
+  border: 1px solid var(--well-border) !important;
+}
+.rp-timeline-wrap input[type="range"] {
+  accent-color: var(--signal) !important;
+}
+.rp-head {
+  background: var(--well) !important;
+  border: 1px solid var(--well-border) !important;
+}
+.rp-weather {
+  background: var(--well) !important;
+  border: 1px solid var(--well-border) !important;
+}
