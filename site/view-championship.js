@@ -46,7 +46,7 @@ export async function renderChampionship(index, record) {
   let data;
   try { data = await getShared("data/championship.json"); } catch { return; }
   const cur = data.current;
-  if (!cur) return;
+  if (!cur) { $("#champ-body").innerHTML = `<p class="fine">Title simulation starts once the season is under way.</p>`; return; }
   sec.hidden = false;
   const el = $("#champ-body");
   const played = cur.after_round;

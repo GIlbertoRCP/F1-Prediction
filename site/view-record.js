@@ -1,5 +1,6 @@
 // Track record: live and replayed scores, by season, and the calibration chart.
 
+import { sfx } from "./fx.js";
 import { $, more, pct, whole } from "./ui.js";
 
 /* ---------- track record ---------- */
@@ -12,14 +13,31 @@ export function calibrationSVG(rows) {
     <line x1="${x(0)}" y1="${y(t)}" x2="${x(1)}" y2="${y(t)}" stroke="var(--rule)"/>
     <text x="${x(t)}" y="${y(0) + 16}" text-anchor="middle">${t * 100}%</text>
     <text x="${x(0) - 8}" y="${y(t) + 4}" text-anchor="end">${t * 100}%</text>`).join("");
-  const pts = rows.map((r) => `<circle cx="${x(r.predicted)}" cy="${y(r.observed)}" r="${3 + Math.log10(r.n) * 3}" fill="var(--ink)" fill-opacity=".8"><title>We said ${pct(r.predicted)}; it happened ${pct(r.observed)} of the time (${r.n} driver-races)</title></circle>`).join("");
-  return `<svg class="cal" viewBox="0 0 ${W} ${W}" role="img" aria-label="Calibration chart: predicted chance against how often it happened">
-    ${grid}
-    <line x1="${x(0)}" y1="${y(0)}" x2="${x(1)}" y2="${y(1)}" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="5 4"/>
-    ${pts}
-    <text x="${x(0.5)}" y="${W - 6}" text-anchor="middle">What we said</text>
-    <text transform="translate(13 ${y(0.5)}) rotate(-90)" text-anchor="middle">How often it happened</text>
-  </svg>`;
+  const band = `${x(0)},${y(0.07)} ${x(0.93)},${y(1)} ${x(1)},${y(1)} ${x(1)},${y(0.93)} ${x(0.07)},${y(0)} ${x(0)},${y(0)}`;
+  const pts = rows.map((r, i) => {
+    const rad = 3.5 + Math.log10(r.n) * 3.1;
+    return `
+    <circle cx="${x(r.predicted)}" cy="${y(r.observed)}" r="${(rad + 4).toFixed(1)}" fill="var(--cyan)" fill-opacity=".14" pointer-events="none"/>
+    <circle class="cal-pt" data-i="${i}" data-px="${x(r.predicted).toFixed(1)}" data-py="${y(r.observed).toFixed(1)}"
+      data-pred="${pct(r.predicted)}" data-obs="${pct(r.observed)}" data-n="${r.n}"
+      cx="${x(r.predicted)}" cy="${y(r.observed)}" r="${rad.toFixed(1)}"
+      fill="var(--cyan)" stroke="#07080b" stroke-width="1.5" fill-opacity=".95">
+      <title>We said ${pct(r.predicted)}; it happened ${pct(r.observed)} of the time (${r.n} driver-races)</title>
+    </circle>`;
+  }).join("");
+  return `<div class="cal-wrap">
+    <svg class="cal" viewBox="0 0 ${W} ${W}" role="img" aria-label="Calibration chart: predicted chance against how often it happened">
+      ${grid}
+      <polygon points="${band}" fill="var(--green)" fill-opacity=".07"/>
+      <line x1="${x(0)}" y1="${y(0)}" x2="${x(1)}" y2="${y(1)}" stroke="var(--red)" stroke-width="1.8" stroke-dasharray="5 4"/>
+      <line class="cal-laser cal-lx" x1="${x(0)}" y1="${y(0)}" x2="${x(0)}" y2="${y(0)}" opacity="0"/>
+      <line class="cal-laser cal-ly" x1="${x(0)}" y1="${y(0)}" x2="${x(0)}" y2="${y(0)}" opacity="0"/>
+      ${pts}
+      <text x="${x(0.5)}" y="${W - 6}" text-anchor="middle">What we said</text>
+      <text transform="translate(13 ${y(0.5)}) rotate(-90)" text-anchor="middle">How often it happened</text>
+    </svg>
+    <div class="cal-readout" aria-live="polite">Hover a bin to project telemetry axes</div>
+  </div>`;
 }
 
 export function renderRecord(tr) {
@@ -58,4 +76,26 @@ export function renderRecord(tr) {
         <figcaption>When we say 30%, it should happen 30% of the time. On the dashed line means honest odds.</figcaption>
       </figure>
     </div>`;
+
+  // Wire calibration crosshair laser projections
+  const svg = $(".cal", el);
+  const lx = $(".cal-lx", el);
+  const ly = $(".cal-ly", el);
+  const readout = $(".cal-readout", el);
+  if (svg && lx && ly && readout) {
+    svg.querySelectorAll(".cal-pt").forEach((pt) => {
+      pt.addEventListener("pointerenter", () => {
+        const px = pt.dataset.px, py = pt.dataset.py;
+        lx.setAttribute("x1", "56"); lx.setAttribute("y1", py); lx.setAttribute("x2", px); lx.setAttribute("y2", py); lx.setAttribute("opacity", "1");
+        ly.setAttribute("x1", px); ly.setAttribute("y1", "324"); ly.setAttribute("x2", px); ly.setAttribute("y2", py); ly.setAttribute("opacity", "1");
+        readout.innerHTML = `PRED <b>${pt.dataset.pred}</b> · OBS <b>${pt.dataset.obs}</b> · <span>${pt.dataset.n} driver-races</span>`;
+        sfx.tick(820);
+      });
+      pt.addEventListener("pointerleave", () => {
+        lx.setAttribute("opacity", "0");
+        ly.setAttribute("opacity", "0");
+        readout.textContent = "Hover a bin to project telemetry axes";
+      });
+    });
+  }
 }

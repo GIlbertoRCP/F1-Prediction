@@ -4,15 +4,17 @@
 export function circuitFigure(circuits, id, caption = "") {
   const c = circuits && id ? circuits[id] : null;
   if (!c || !c.d) return "";
-  const pad = 40;
+  const maxDim = Math.max(c.w || 1000, c.h || 600);
+  const s = maxDim / 1000;
+  const pad = Math.round(maxDim * 0.08);
   const [sx, sy] = c.start;
   return `<figure class="circuit">
-    <svg viewBox="${-pad} ${-pad} ${c.w + pad * 2} ${c.h + pad * 2}" role="img" aria-label="Outline of the circuit${caption ? `: ${caption}` : ""}">
-      <path class="trk-bed" d="${c.d}"/>
-      <path class="trk" d="${c.d}" pathLength="100"/>
-      <path class="car-tail" d="${c.d}" pathLength="100"/>
-      <path class="car" d="${c.d}" pathLength="100"/>
-      <rect class="sf" x="${sx - 9}" y="${sy - 26}" width="18" height="52" transform="rotate(0 ${sx} ${sy})"/>
+    <svg viewBox="${-pad} ${-pad} ${c.w + pad * 2} ${c.h + pad * 2}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Outline of the circuit${caption ? `: ${caption}` : ""}">
+      <path class="trk-bed" d="${c.d}" style="stroke-width:${(24 * s).toFixed(1)}"/>
+      <path class="trk" d="${c.d}" pathLength="100" style="stroke-width:${(10 * s).toFixed(1)}"/>
+      <path class="car-tail" d="${c.d}" pathLength="100" style="stroke-width:${(7 * s).toFixed(1)}"/>
+      <path class="car" d="${c.d}" pathLength="100" style="stroke-width:${(12 * s).toFixed(1)}"/>
+      <circle class="sf" cx="${sx}" cy="${sy}" r="${(16 * s).toFixed(1)}"/>
     </svg>
     ${caption ? `<figcaption>${caption}</figcaption>` : ""}
   </figure>`;

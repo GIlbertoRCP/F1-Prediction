@@ -3,100 +3,328 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Automata F1</title>
-<meta name="description" content="Calibrated win probabilities for every Formula 1 race, frozen before the start and scored in public.">
+<title>Automata F1 — Live Telemetry &amp; Race Intelligence</title>
+<meta name="description" content="Formula 1 live race and qualifying telemetry, F1 TV microsector replays, ATLAS car traces, and calibrated win-probability simulations.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Automata F1">
-<meta property="og:title" content="Automata F1: race-winner odds, scored in public">
-<meta property="og:description" content="Calibrated win probabilities for every Formula 1 race, frozen before the start and scored in public.">
+<meta property="og:title" content="Automata F1: live F1 telemetry, microsector replays &amp; calibrated forecasts">
+<meta property="og:description" content="Formula 1 live race and qualifying telemetry, F1 TV microsector replays, ATLAS car traces, and calibrated win-probability simulations.">
 <meta property="og:url" content="https://gilbertorcp.github.io/F1-Prediction/">
 <meta property="og:image" content="https://gilbertorcp.github.io/F1-Prediction/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The current Automata F1 forecast: the favourites and their chances of winning">
+<meta property="og:image:alt" content="Automata F1 telemetry and race forecast">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0b0e'/%3E%3Cpath d='M5 26h6l2-10H7zM13 26h6l4-20h-6zM21 26h6l2-14h-6z' fill='%23e10600'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"
+  }
+}
+</script>
+<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="themes.css?v=19">
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="#forecast"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Automata<span class="brand-sub">F1</span></a>
-  <nav aria-label="Sections">
-    <a href="#forecast">Forecast</a>
-    <a href="#championship">Championship</a>
-    <a href="#sim">Simulator</a>
-    <a href="#standings">Standings</a>
-    <a href="#h2h">Head to head</a>
-    <a href="#record">Track record</a>
-    <a href="#races">Races</a>
-    <a href="#method">Method</a>
-  </nav>
-</header>
-<div class="stripe" aria-hidden="true"></div>
+<!-- Live 3D WebGL wireframe telemetry stage -->
+<canvas id="stage-canvas" aria-hidden="true"></canvas>
+<div class="stage-vignette" aria-hidden="true"></div>
+<div class="stage-scanlines" aria-hidden="true"></div>
+<div id="transition-veil" aria-hidden="true"></div>
 
-<main>
-  <section id="forecast" class="hero" aria-live="polite">
-    <p class="loading">Loading the forecast…</p>
-  </section>
+<!-- Precision perimeter HUD frame + subtle architectural CAD blueprint grid -->
+<div class="deck-cad-grid" aria-hidden="true">
+  <i class="dcg-v v1"></i><i class="dcg-v v2"></i><i class="dcg-v v3"></i>
+  <i class="dcg-h h1"></i><i class="dcg-h h2"></i>
+</div>
+<div class="hud-corners" aria-hidden="true">
+  <i class="hc tl"></i><i class="hc tr"></i><i class="hc bl"></i><i class="hc br"></i>
+</div>
 
-  <section id="picks" class="block" hidden>
-    <h2>Your picks against Automata</h2>
-    <div id="picks-body"></div>
-  </section>
-
-  <section id="championship" class="block" hidden>
-    <h2>Championship</h2>
-    <div id="champ-body"><p class="loading">Loading…</p></div>
-  </section>
-
-  <section id="sim" class="block">
-    <h2>Race simulator</h2>
-    <div id="sim-body"><p class="loading">Loading…</p></div>
-  </section>
-
-  <section id="standings" class="block">
-    <h2>Standings</h2>
-    <div id="standings-body"><p class="loading">Loading…</p></div>
-  </section>
-
-  <section id="h2h" class="block">
-    <h2>Head to head</h2>
-    <div id="h2h-body"><p class="loading">Loading…</p></div>
-  </section>
-
-  <section id="record" class="block">
-    <h2>Track record</h2>
-    <div id="record-body"><p class="loading">Loading…</p></div>
-  </section>
-
-  <section id="races" class="block">
-    <div class="block-head">
-      <h2>Every race</h2>
-      <label class="select">Season
-        <select id="season-filter"></select>
-      </label>
+<!-- Fast Orano-style HUD boot telemetry sweep (auto-skips on reduced motion / click) -->
+<div class="boot-veil" id="boot-veil" hidden aria-hidden="true">
+  <div class="boot-core">
+    <svg class="boot-ring" viewBox="0 0 120 120">
+      <circle class="boot-track" cx="60" cy="60" r="52"/>
+      <circle class="boot-arc" id="boot-arc" cx="60" cy="60" r="52"/>
+    </svg>
+    <div class="boot-text">
+      <span class="boot-brand">AUTOMATA <b>F1</b></span>
+      <span class="boot-pct num" id="boot-pct">000%</span>
+      <span class="boot-sub" id="boot-sub">LOCKING TELEMETRY HQ</span>
     </div>
-    <ol id="race-list" class="race-list"></ol>
+  </div>
+</div>
+
+<header class="hud-top">
+  <div class="hud-left">
+    <a class="brand" href="#showcase" data-cursor="HOME">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Automata<span class="brand-sub">F1</span>
+    </a>
+    <span class="hud-sep" aria-hidden="true"></span>
+    <span class="hud-pill" id="hud-circuit-pill"><i class="pulse-dot"></i><span id="hud-circuit">TELEMETRY LINK</span></span>
+  </div>
+
+  <div class="hud-center" aria-live="polite">
+    <span class="hud-counter num" id="hud-counter">00 / 06</span>
+    <span class="hud-slash" aria-hidden="true">//</span>
+    <span class="hud-sector" id="hud-sector">SHOWCASE</span>
+  </div>
+
+  <div class="hud-right">
+    <button type="button" class="hud-btn hud-sync" id="hud-sync-btn" hidden title="Fresh telemetry published — click to reload" data-cursor="SYNC">
+      <i class="pulse-dot"></i><span>NEW DATA · SYNC</span>
+    </button>
+    <button type="button" class="hud-btn" id="hud-cmdk-btn" title="Quick search drivers, teams, circuits & stations (Shortcut: ⌘K or /)" data-cursor="FIND">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.8 10.8L14.2 14.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>SEARCH</span>
+      <kbd>⌘K</kbd>
+    </button>
+    <button type="button" class="hud-btn" id="hud-orbit-btn" aria-pressed="false" title="Inspect 3D wireframe circuit (Shortcut: V)" data-cursor="3D">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="8" cy="8" rx="6" ry="2.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+      <span>3D ORBIT</span>
+      <kbd>V</kbd>
+    </button>
+    <button type="button" class="hud-btn" id="hud-audio-btn" aria-pressed="false" title="Toggle telemetry sound effects" data-cursor="SFX">
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>SFX</span>
+      <b class="audio-state">OFF</b>
+    </button>
+    <button type="button" class="hud-btn hud-btn-accent" id="hud-map-btn" aria-expanded="false" aria-controls="overview-modal" title="Open station grid (Shortcut: M)" data-cursor="GRID">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h5v5H1zm9 0h5v5h-5zM1 10h5v5H1zm9 0h5v5h-5z" fill="currentColor"/></svg>
+      <span>SECTORS</span>
+      <kbd>M</kbd>
+    </button>
+  </div>
+</header>
+
+<!-- Sticky Left Vertical Section Jump-Rail (auto-populated per station for effortless scrolling) -->
+<aside class="left-rail" id="left-rail" aria-label="Jump to section" hidden></aside>
+
+<!-- Left / Right spatial navigation chevrons -->
+<button type="button" class="edge-nav edge-prev" id="edge-prev" aria-label="Previous station" data-cursor="PREV">
+  <span class="edge-arrow" aria-hidden="true">‹</span>
+  <span class="edge-meta"><span class="edge-code">06</span><span class="edge-name">Simulator</span></span>
+</button>
+<button type="button" class="edge-nav edge-next" id="edge-next" aria-label="Next station" data-cursor="NEXT">
+  <span class="edge-meta"><span class="edge-code">02</span><span class="edge-name">Replay</span></span>
+  <span class="edge-arrow" aria-hidden="true">›</span>
+</button>
+
+<!-- Telemetry-First, Simulation-Second Spatial Deck + Full-Viewport 3D Wireframe Hero Showcase -->
+<main class="deck" id="deck">
+
+  <!-- 00 · 3D WIREFRAME F1 SHOWCASE (Unobstructed Visual Hero Landing Stage) -->
+  <section id="showcase" class="station station-showcase is-active" data-station="showcase" aria-label="Interactive 3D Formula 1 wireframe showcase">
+    <div id="showcase-body" class="showcase-stage"></div>
   </section>
 
-  <section id="method" class="block prose">
-    <h2>How it works</h2>
-    <p>After qualifying, the model combines the starting grid with each driver's and team's recent results into a win chance for every driver.</p>
-    <p>Each forecast is frozen before the start in a chained, append-only log, so editing an old one breaks the chain. Replays re-make past races from earlier results only and are counted apart from the live record.</p>
-    <details class="fold"><summary>More detail</summary>
-      <p>Every log record carries a fingerprint of the one before it, and the log is committed to git for a second, independent timestamp. Replays use the final starting grid, including penalties.</p>
-      <p>The full evaluation, including the models that were tried and did not help, is in <code>reports/baselines.md</code>.</p>
-    </details>
+  <!-- 01 · TELEMETRY HQ (Back at HQ Multi-Feed OpenF1 Command Deck) -->
+  <section id="hq" class="station hero is-after" data-station="hq" aria-live="polite">
+    <div class="station-scroll">
+      <div class="deck-panel deck-panel-xl">
+        <div class="station-kicker"><span class="sk-num">01</span><span class="sk-tag">BACK AT HQ // LIVE RACE &amp; QUALIFYING TELEMETRY FEEDS</span></div>
+        <div id="hq-body"><p class="loading">Linking OpenF1 telemetry streams…</p></div>
+      </div>
+    </div>
   </section>
+
+  <!-- 02 · SESSION REPLAY (F1 TV Data Channel Microsector Replay) -->
+  <section id="replay" class="station block" data-station="replay">
+    <div class="station-scroll">
+      <div class="deck-panel deck-panel-xl">
+        <div class="station-kicker"><span class="sk-num">02</span><span class="sk-tag">F1 TV DATA CHANNEL // MICROSECTOR REPLAY</span></div>
+        <h2>Session Replay</h2>
+        <div id="replay-body"><p class="loading">Loading replay deck…</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · TELEMETRY LAB (ATLAS Multi-Channel Car-Data Trace + 3D Ghost Duel + Tyre Stints & Team Radio) -->
+  <section id="pitwall" class="station block" data-station="pitwall">
+    <div class="station-scroll">
+      <div class="deck-panel deck-panel-xl">
+        <div class="station-kicker"><span class="sk-num">03</span><span class="sk-tag">ENGINEERING LAB // ATLAS CAR TRACES, 3D DUEL &amp; STINTS</span></div>
+        <h2>Telemetry Lab</h2>
+        <div id="pitwall-body"><p class="loading">Initializing telemetry lab…</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · SEASON & DUELS (Merged Standings + Pace Stats + Head-to-Head + Race Archive) -->
+  <section id="season" class="station block" data-station="season">
+    <div class="station-scroll">
+      <div class="deck-panel deck-panel-wide">
+        <div class="station-kicker"><span class="sk-num">04</span><span class="sk-tag">SEASON LEDGER // STANDINGS, HEAD-TO-HEAD &amp; ARCHIVE</span></div>
+        <div class="hub-head">
+          <h2>Season &amp; Duels</h2>
+          <div class="seg hub-tabs" data-hub="season" role="tablist" aria-label="Season telemetry views">
+            <button type="button" role="tab" data-pane="season-pane-standings" aria-pressed="true" aria-selected="true">Standings &amp; Stats</button>
+            <button type="button" role="tab" data-pane="season-pane-h2h" aria-pressed="false" aria-selected="false">Head to Head</button>
+            <button type="button" role="tab" data-pane="season-pane-races" aria-pressed="false" aria-selected="false">Race Archive</button>
+          </div>
+        </div>
+
+        <div class="hub-pane" id="season-pane-standings">
+          <div id="standings">
+            <div id="standings-body"><p class="loading">Loading…</p></div>
+          </div>
+        </div>
+
+        <div class="hub-pane" id="season-pane-h2h" hidden>
+          <div id="h2h">
+            <div id="h2h-body"><p class="loading">Loading…</p></div>
+          </div>
+        </div>
+
+        <div class="hub-pane" id="season-pane-races" hidden>
+          <div id="races">
+            <div class="block-head">
+              <h3>Every race telemetry &amp; forecast archive</h3>
+              <label class="select">Season
+                <select id="season-filter"></select>
+              </label>
+            </div>
+            <ol id="race-list" class="race-list"></ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · FORECAST & AUDIT (Simulation Tab #1 — Race Odds, Title Outlook, Calibration Track Record & Method) -->
+  <section id="forecast" class="station block hero" data-station="forecast">
+    <div class="station-scroll">
+      <div class="deck-panel deck-panel-wide">
+        <div class="station-kicker"><span class="sk-num">05</span><span class="sk-tag">SIMULATION MODEL // RACE FORECAST, TITLE ODDS &amp; AUDIT</span></div>
+        <div class="hub-head">
+          <h2>Forecast &amp; Audit</h2>
+          <div class="seg hub-tabs" data-hub="forecast" role="tablist" aria-label="Forecast views">
+            <button type="button" role="tab" data-pane="fc-pane-race" aria-pressed="true" aria-selected="true">Race Forecast</button>
+            <button type="button" role="tab" data-pane="fc-pane-champ" aria-pressed="false" aria-selected="false">Title Odds</button>
+            <button type="button" role="tab" data-pane="fc-pane-record" aria-pressed="false" aria-selected="false">Track Record &amp; Method</button>
+          </div>
+        </div>
+
+        <div class="hub-pane" id="fc-pane-race">
+          <div id="live-telemetry-strip" hidden></div>
+          <div id="forecast-body">
+            <p class="loading">Loading the forecast…</p>
+          </div>
+          <div id="picks" class="sub-block" hidden>
+            <h3>Your picks against Automata</h3>
+            <div id="picks-body"></div>
+          </div>
+        </div>
+
+        <div class="hub-pane" id="fc-pane-champ" hidden>
+          <div id="championship">
+            <div id="champ-body"><p class="loading">Loading…</p></div>
+          </div>
+        </div>
+
+        <div class="hub-pane" id="fc-pane-record" hidden>
+          <div id="record">
+            <div id="record-body"><p class="loading">Loading…</p></div>
+          </div>
+          <div id="method" class="sub-block prose">
+            <h3>How the model works</h3>
+            <p>After qualifying, the model combines the starting grid with each driver's and team's recent results into a win chance for every driver.</p>
+            <p>Each forecast is frozen before the start in a chained, append-only log, so editing an old one breaks the chain. Replays re-make past races from earlier results only and are counted apart from the live record.</p>
+            <details class="fold"><summary>More detail</summary>
+              <p>Every log record carries a fingerprint of the one before it, and the log is committed to git for a second, independent timestamp. Replays use the final starting grid, including penalties.</p>
+              <p>The full evaluation, including the models that were tried and did not help, is in <code>reports/baselines.md</code>.</p>
+            </details>
+          </div>
+        </div>
+
+        <footer class="foot">
+          <p>Not betting advice. Probabilities describe how often drivers in similar positions have won, not what will happen on Sunday.</p>
+          <p id="foot-meta"></p>
+        </footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · RACE SIMULATOR (Simulation Tab #2 — 50k Monte Carlo Grid & DNF Lab) -->
+  <section id="sim" class="station block" data-station="sim">
+    <div class="station-scroll">
+      <div class="deck-panel deck-panel-wide">
+        <div class="station-kicker"><span class="sk-num">06</span><span class="sk-tag">MONTE CARLO LAB // 50K GRID &amp; DNF SIMULATOR</span></div>
+        <h2>Race Simulator</h2>
+        <div id="sim-body"><p class="loading">Loading…</p></div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
-<footer class="foot">
-  <p>Not betting advice. Probabilities describe how often drivers in similar positions have won, not what will happen on Sunday.</p>
-  <p id="foot-meta"></p>
-</footer>
-<script src="app.js" type="module"></script>
+<!-- Bottom Orano-inspired 6-Station Magnetic Telemetry Slider Rail -->
+<nav class="hud-rail" aria-label="Telemetry stations">
+  <div class="rail-track" id="rail-track" data-cursor="SCRUB">
+    <div class="rail-line" aria-hidden="true"><span id="rail-progress"></span></div>
+    <div class="rail-stops" id="rail-stops"></div>
+  </div>
+  <div class="rail-status">
+    <span id="hud-chain-badge" class="chain-badge">CHAIN VERIFIED</span>
+    <span class="rail-hint">01–04 TELEMETRY · 05–06 SIMULATION · [⌘K] SEARCH · [V] 3D ORBIT · [M] SECTORS</span>
+  </div>
+</nav>
+
+<!-- Floating 3D Orbit Circuit Showcase Dock (visible when 3D ORBIT [V] is active) -->
+<div class="inspect-bar" id="inspect-bar" hidden>
+  <div class="inspect-head">
+    <div class="inspect-meta">
+      <span class="sk-tag">3D WIREFRAME STAGE · DRAG TO ORBIT · SCROLL TO ZOOM</span>
+      <span class="inspect-coords num" id="inspect-coords">AZ 000° · EL 30° · DIST 13.5M</span>
+    </div>
+    <div class="inspect-actions">
+      <span class="inspect-sec-key"><i style="background:#ffd23f"></i>S1 <i style="background:#ff3b30"></i>S2 <i style="background:#5ce1e6"></i>S3</span>
+      <div class="inspect-flags" role="group" aria-label="3D Flag Lighting">
+        <button type="button" class="iflag-btn active" data-flag="GREEN">GRN</button>
+        <button type="button" class="iflag-btn" data-flag="SC">SC</button>
+        <button type="button" class="iflag-btn" data-flag="RED">RED</button>
+      </div>
+      <button type="button" class="hud-btn hud-btn-accent" id="inspect-exit">RETURN TO DECK [V]</button>
+    </div>
+  </div>
+  <div class="inspect-circuits" id="inspect-circuits"></div>
+</div>
+
+<!-- Telemetry Command Palette (Shortcut: Cmd+K / Ctrl+K / /) -->
+<div class="cmdk-modal" id="cmdk-modal" hidden role="dialog" aria-modal="true" aria-label="Telemetry command palette">
+  <div class="cmdk-box">
+    <div class="cmdk-head">
+      <svg class="cmdk-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.8 10.8L14.2 14.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <input id="cmdk-input" class="cmdk-input" type="search" placeholder="Jump to driver, team, 3D circuit, race, or station…" autocomplete="off" spellcheck="false">
+      <button type="button" class="hud-btn" id="cmdk-close" aria-label="Close command palette">ESC</button>
+    </div>
+    <div class="cmdk-list" id="cmdk-list" role="listbox"></div>
+    <div class="cmdk-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>↵</kbd> open · <kbd>ESC</kbd> close</span>
+      <span>AUTOMATA F1 TELEMETRY INDEX</span>
+    </div>
+  </div>
+</div>
+
+<!-- Spatial Sector Overview Map (Shortcut: M) -->
+<div class="overview-modal" id="overview-modal" hidden role="dialog" aria-modal="true" aria-label="All telemetry stations">
+  <div class="overview-inner">
+    <div class="overview-head">
+      <div>
+        <span class="sk-tag">SPATIAL TELEMETRY INDEX</span>
+        <h2>Select Sector</h2>
+      </div>
+      <button type="button" class="hud-btn" id="overview-close" aria-label="Close sector map">ESC ×</button>
+    </div>
+    <div class="overview-grid" id="overview-grid"></div>
+  </div>
+</div>
+
+<script src="app.js?v=19" type="module"></script>
 </body>
 </html>
