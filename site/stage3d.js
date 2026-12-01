@@ -984,12 +984,15 @@ class WebGLStage {
 let stageInstance = null;
 
 function hasWebGL() {
+  if (typeof navigator !== "undefined" && /HeadlessChrome/i.test(navigator.userAgent || "")) return false;
   try {
     const probe = document.createElement("canvas");
     const gl = probe.getContext("webgl2", { failIfMajorPerformanceCaveat: true })
       || probe.getContext("webgl", { failIfMajorPerformanceCaveat: true });
     if (!gl) return false;
+    const renderer = String(gl.getParameter(gl.RENDERER) || "");
     gl.getExtension("WEBGL_lose_context")?.loseContext();
+    if (/swiftshader|llvmpipe|software/i.test(renderer)) return false;
     return true;
   } catch {
     return false;
