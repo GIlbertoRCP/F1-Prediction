@@ -1,29 +1,22 @@
 # Automata F1
 
-**Calibrated Formula 1 race-winner probabilities, with a public track record that can't be quietly edited.**
+**Live Formula 1 telemetry, 3D wireframe car & circuit visuals, microsector replays, and calibrated race-winner probabilities with a tamper-evident public track record.**
 
 [Live site](https://gilbertorcp.github.io/F1-Prediction/) · [Model card](MODEL_CARD.md) · [Evaluation reports](reports/)
 
-Most F1 prediction projects show a pick and a screenshot of a good race. This one is built around the harder
-question: *when it says 30%, does that happen about 30% of the time?* Every forecast is frozen before the lights
-go out, written to a tamper-evident log, and scored in public, including the misses.
+Automata F1 combines a zero-build, pit-wall-grade live telemetry workbench with a calibrated statistical race forecast. Every forecast is frozen before lights out, written to a hash-chained append-only log, and scored in public—including the misses.
 
-It is a static site. Fans open a link and use everything in the browser; a scheduled GitHub Action keeps it current.
-Nobody has to run a script.
+It is a static site. Open the link and explore everything directly in the browser; a scheduled GitHub Action keeps results, standings, and forecasts current automatically.
 
 ## What you can do on the site
 
-* **Early odds.** Between races the page shows clearly labelled provisional odds (recent form, then the sprint order on sprint weekends). They are not frozen or scored.
-* **Forecast.** After qualifying, win odds for every driver, frozen and fingerprinted. Make your own pick and
-  compare your score against the model's (stored in your browser only).
-* **Race simulator.** Move the starting grid or take a driver out, and the race is re-run thousands of times in
-  your browser: win, podium and average finish for every driver.
-* **Championship.** Title odds for drivers and constructors from a simulation of the races and sprints left,
-  how those odds moved over the season, and how far to trust them.
-* **Standings and head to head.** Season standings with points charts, teammate battles and any two drivers compared,
-  counted from real results.
-* **Track record.** Calibration chart, season-by-season results, a live record kept separately from replays, and
-  every race forecast ever made.
+* **00 · 3D Showcase.** Interactive WebGL wireframe F1 car with clickable telemetry hotspots, orbit inspection, and a live 2D fallback stage.
+* **01 · Telemetry HQ & Live Watch Mode (`#watch`).** Multi-feed OpenF1 command center with a 60fps Tactical/Thermal circuit map, DRS battle indicators, circuit-calibrated pit-exit rejoin predictor, 5-second live polling, and pit-wall team radio playback.
+* **02 · Session Replay.** F1 TV-style microsector replay with synchronized track map, lap deltas, race control markers, and event jump pills.
+* **03 · Telemetry Lab.** Multi-channel car-data traces, microsector track dominance map, GG-diagram, and corner-by-corner braking/apex analyzer.
+* **04 · Season & Duels.** Interactive World Tour mini-circuit ribbon across all rounds, 6-axis Telemetry DNA radar (with 1-click PNG share cards), championship position river, 20×N season heatmap, constructor garage, teammate H2H, and full race archive.
+* **05 · Forecast & Audit.** Early provisional odds between races, locked & fingerprinted win/podium odds after qualifying, title outlook, calibration chart, and public track record.
+* **06 · Race Simulator.** 50,000-run Monte Carlo simulator in the browser—reorder the grid, trigger DNFs or chaos presets, inspect P1–P16 finish distributions, and export PNG scenario cards.
 
 ## What the numbers say (174 races, walk-forward)
 
@@ -69,7 +62,7 @@ GitHub Action (every 3 h, Fri-Mon) ─► freeze forecast ─► hash-chained lo
 * **The simulator runs in the browser** using the model's exported parameters, and a Node test proves the JavaScript
   reproduces the Python win odds to within 2e-6.
 * **Static, no build.** Plain HTML, CSS and ES modules reading JSON files; hosted on GitHub Pages.
-* **85 tests** (68 Python, 17 JavaScript) cover the evaluation, the log, the simulators and the data code.
+* **126 tests** (80 Python, 46 JavaScript) plus a headless Chrome smoke test cover the evaluation, prediction log, telemetry engines, circuit maps, and simulators.
 
 ## Run it yourself
 
@@ -110,8 +103,8 @@ archive/         the original XGBRanker, kept so its old predictions can still b
 ## Data and credit
 
 Results, qualifying and calendar data come from the [Jolpica-F1](https://github.com/jolpica/jolpica-f1) API (the
-maintained successor to Ergast). Practice laps and circuit outlines come from [FastF1](https://github.com/theOehrly/Fast-F1).
-Thanks to both projects.
+maintained successor to Ergast). Live session telemetry and radio streams come from [OpenF1](https://openf1.org/), and
+practice laps and circuit outlines come from [FastF1](https://github.com/theOehrly/Fast-F1). Thanks to all three projects.
 
 ---
 
