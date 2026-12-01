@@ -497,8 +497,8 @@ function bindGestures() {
     ty0 = e.touches[0].clientY;
   }, { passive: true });
   window.addEventListener("touchend", (e) => {
-    if (overviewOpen || document.querySelector("dialog[open]")) return;
-    if (e.target.closest(".tablewrap, select, input")) return;
+    if (overviewOpen || document.querySelector("dialog[open], .rw-theater")) return;
+    if (e.target.closest(".tablewrap, .showcase-stage, .wt-strip, .hm-wrap, .rp-left, .inspect-circuits, .hub-tabs, .hq-view-tabs, .hq-session-chips, select, input, button")) return;
     const t = e.changedTouches[0];
     const dx = t.clientX - tx0, dy = t.clientY - ty0;
     if (Math.abs(dx) > 72 && Math.abs(dx) > Math.abs(dy) * 1.6) {
