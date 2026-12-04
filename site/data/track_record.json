@@ -357,7 +357,8 @@
   "top3": true,
   "logloss": 1.080111507104478,
   "brier": 0.5671127355779617,
-  "pole_hit": false
+  "pole_hit": false,
+  "circuit": "losail"
  },
  "races": [
   {
