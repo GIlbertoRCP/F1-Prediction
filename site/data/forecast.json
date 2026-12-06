@@ -1,395 +1,5 @@
 {
- "status": "open",
- "race": {
-  "season": 2026,
-  "round": 23,
-  "race": "Abu Dhabi Grand Prix",
-  "date": "2026-12-06",
-  "circuit": "yas_marina"
- },
- "made_at": "2026-12-05T21:14:24+00:00",
- "grid_source": "qualifying",
- "model": "grid_plus_form",
- "model_version": "f242f5dea0",
- "hash": "8626f23f5dc9c03a3fc8a0af57faa5b8fd01dc178d7a589e36f46fc6ed5c785c",
- "predictions": [
-  {
-   "driver": "ANT",
-   "driver_id": "antonelli",
-   "grid": 2,
-   "p": 0.415582,
-   "podium": 0.796827,
-   "team": "mercedes"
-  },
-  {
-   "driver": "HAD",
-   "driver_id": "hadjar",
-   "grid": 1,
-   "p": 0.203188,
-   "podium": 0.582039,
-   "team": "red_bull"
-  },
-  {
-   "driver": "VER",
-   "driver_id": "max_verstappen",
-   "grid": 4,
-   "p": 0.140559,
-   "podium": 0.466516,
-   "team": "red_bull"
-  },
-  {
-   "driver": "RUS",
-   "driver_id": "russell",
-   "grid": 3,
-   "p": 0.084407,
-   "podium": 0.328124,
-   "team": "mercedes"
-  },
-  {
-   "driver": "NOR",
-   "driver_id": "norris",
-   "grid": 7,
-   "p": 0.039572,
-   "podium": 0.185615,
-   "team": "mclaren"
-  },
-  {
-   "driver": "HAM",
-   "driver_id": "hamilton",
-   "grid": 6,
-   "p": 0.038261,
-   "podium": 0.180845,
-   "team": "ferrari"
-  },
-  {
-   "driver": "PIA",
-   "driver_id": "piastri",
-   "grid": 5,
-   "p": 0.03565,
-   "podium": 0.171211,
-   "team": "mclaren"
-  },
-  {
-   "driver": "LEC",
-   "driver_id": "leclerc",
-   "grid": 8,
-   "p": 0.024752,
-   "podium": 0.128784,
-   "team": "ferrari"
-  },
-  {
-   "driver": "LAW",
-   "driver_id": "lawson",
-   "grid": 10,
-   "p": 0.005509,
-   "podium": 0.039262,
-   "team": "rb"
-  },
-  {
-   "driver": "HUL",
-   "driver_id": "hulkenberg",
-   "grid": 12,
-   "p": 0.002402,
-   "podium": 0.020376,
-   "team": "audi"
-  },
-  {
-   "driver": "GAS",
-   "driver_id": "gasly",
-   "grid": 11,
-   "p": 0.002313,
-   "podium": 0.019781,
-   "team": "alpine"
-  },
-  {
-   "driver": "LIN",
-   "driver_id": "arvid_lindblad",
-   "grid": 9,
-   "p": 0.002268,
-   "podium": 0.019473,
-   "team": "rb"
-  },
-  {
-   "driver": "COL",
-   "driver_id": "colapinto",
-   "grid": 13,
-   "p": 0.001364,
-   "podium": 0.013061,
-   "team": "alpine"
-  },
-  {
-   "driver": "BOR",
-   "driver_id": "bortoleto",
-   "grid": 16,
-   "p": 0.001289,
-   "podium": 0.012495,
-   "team": "audi"
-  },
-  {
-   "driver": "BEA",
-   "driver_id": "bearman",
-   "grid": 14,
-   "p": 0.000794,
-   "podium": 0.008552,
-   "team": "haas"
-  },
-  {
-   "driver": "SAI",
-   "driver_id": "sainz",
-   "grid": 15,
-   "p": 0.000735,
-   "podium": 0.008051,
-   "team": "williams"
-  },
-  {
-   "driver": "CAM",
-   "driver_id": "rafael_camara",
-   "grid": 18,
-   "p": 0.000355,
-   "podium": 0.004575,
-   "team": "haas"
-  },
-  {
-   "driver": "ALB",
-   "driver_id": "albon",
-   "grid": 17,
-   "p": 0.000348,
-   "podium": 0.004503,
-   "team": "williams"
-  },
-  {
-   "driver": "ALO",
-   "driver_id": "alonso",
-   "grid": 19,
-   "p": 0.000247,
-   "podium": 0.00345,
-   "team": "aston_martin"
-  },
-  {
-   "driver": "PER",
-   "driver_id": "perez",
-   "grid": 22,
-   "p": 0.000156,
-   "podium": 0.002419,
-   "team": "cadillac"
-  },
-  {
-   "driver": "STR",
-   "driver_id": "stroll",
-   "grid": 20,
-   "p": 0.000134,
-   "podium": 0.002158,
-   "team": "aston_martin"
-  },
-  {
-   "driver": "BOT",
-   "driver_id": "bottas",
-   "grid": 21,
-   "p": 0.000112,
-   "podium": 0.001882,
-   "team": "cadillac"
-  }
- ],
- "simulator": {
-  "features": {
-   "albon": [
-    2.833213344056216,
-    0.29252910368716395,
-    0.2312171811660443,
-    0.0,
-    0.0
-   ],
-   "alonso": [
-    2.9444389791664403,
-    0.17967010836441438,
-    0.23771505852663807,
-    0.0,
-    0.0
-   ],
-   "antonelli": [
-    0.6931471805599453,
-    0.8054356032262311,
-    0.8753171547031753,
-    0.35783901577281485,
-    0.4428214078185408
-   ],
-   "arvid_lindblad": [
-    2.1972245773362196,
-    0.4770488738368882,
-    0.37319688181702354,
-    0.0,
-    0.0
-   ],
-   "bearman": [
-    2.6390573296152584,
-    0.3447191718739461,
-    0.3307344791343547,
-    0.0,
-    0.0
-   ],
-   "bortoleto": [
-    2.772588722239781,
-    0.45898018585317335,
-    0.42392907839612193,
-    0.0,
-    0.0
-   ],
-   "bottas": [
-    3.044522437723423,
-    0.1412647461512588,
-    0.11346097937226211,
-    1.8840156019616552e-06,
-    0.0
-   ],
-   "colapinto": [
-    2.5649493574615367,
-    0.42438579510238983,
-    0.39166335794371077,
-    0.0,
-    5.839446387409019e-08
-   ],
-   "gasly": [
-    2.3978952727983707,
-    0.42438579510238983,
-    0.45763763751531256,
-    5.793463717236601e-09,
-    5.839446387409019e-08
-   ],
-   "hadjar": [
-    0.0,
-    0.7511576280548857,
-    0.6456650123502334,
-    0.0,
-    0.3288279283856484
-   ],
-   "hamilton": [
-    1.791759469228055,
-    0.744383917528336,
-    0.7509567097472166,
-    0.019590738977765143,
-    0.04458771670478188
-   ],
-   "hulkenberg": [
-    2.4849066497880004,
-    0.45898018585317335,
-    0.4756600134905338,
-    0.0,
-    0.0
-   ],
-   "lawson": [
-    2.302585092994046,
-    0.4770488738368882,
-    0.5945631259832316,
-    0.0,
-    0.0
-   ],
-   "leclerc": [
-    2.0794415416798357,
-    0.744383917528336,
-    0.7376578545078892,
-    0.02489982461898089,
-    0.04458771670478188
-   ],
-   "max_verstappen": [
-    1.3862943611198906,
-    0.7511576280548857,
-    0.8553173138514606,
-    0.32881842084647617,
-    0.3288279283856484
-   ],
-   "norris": [
-    1.9459101490553132,
-    0.7419021788241674,
-    0.7748151719074908,
-    0.17284643968128285,
-    0.183762868304496
-   ],
-   "perez": [
-    3.091042453358316,
-    0.1412647461512588,
-    0.19700363254669231,
-    0.00015235322383964602,
-    0.0
-   ],
-   "piastri": [
-    1.6094379124341003,
-    0.7419021788241674,
-    0.7089966928463234,
-    0.010916610752837118,
-    0.183762868304496
-   ],
-   "rafael_camara": [
-    2.8903717578961645,
-    0.3447191718739461,
-    0.22940008801819478,
-    0.0,
-    0.0
-   ],
-   "russell": [
-    1.0986122886681098,
-    0.8054356032262311,
-    0.7364987684420293,
-    0.08643923884022466,
-    0.4428214078185408
-   ],
-   "sainz": [
-    2.70805020110221,
-    0.29252910368716395,
-    0.3562359108638212,
-    0.0004032380970889082,
-    0.0
-   ],
-   "stroll": [
-    2.995732273553991,
-    0.17967010836441438,
-    0.12120757761511897,
-    0.0,
-    0.0
-   ]
-  },
-  "model": {
-   "features": [
-    "log_grid",
-    "team_score",
-    "driver_score",
-    "driver_win",
-    "team_win"
-   ],
-   "mu": [
-    2.1288778695749797,
-    0.4883662254147635,
-    0.49163123364654215,
-    0.04925236323396219,
-    0.09821958879131916
-   ],
-   "scales": [
-    1.0,
-    0.8521560323949955,
-    0.7215063973257143,
-    0.6834677776959408,
-    0.6011379045666014,
-    0.5260906439269439,
-    0.4346558927140026,
-    0.3626055494233319,
-    0.26635484021048295,
-    0.18228267482944574
-   ],
-   "sd": [
-    0.7955473367965858,
-    0.1954001506410394,
-    0.20443675831198127,
-    0.1309932804297506,
-    0.20092047099472357
-   ],
-   "w": [
-    -1.056005754724654,
-    0.39199828527121916,
-    0.9489255942134769,
-    0.19859906126149637,
-    -0.1440839978893518
-   ]
-  }
- },
+ "status": "none",
  "next_race": {
   "season": 2026,
   "round": 23,
@@ -400,5 +10,331 @@
   "quali_date": "2026-12-05",
   "quali_time": "14:00:00Z",
   "sprint": ""
+ },
+ "provisional": {
+  "stage": "form",
+  "stages": [
+   {
+    "key": "form",
+    "label": "Recent form"
+   },
+   {
+    "key": "quali",
+    "label": "Qualifying"
+   }
+  ],
+  "note": "Recent form only, no grid yet, so a rough guide.",
+  "race": "Abu Dhabi Grand Prix",
+  "season": 2026,
+  "round": 23,
+  "predictions": [
+   {
+    "driver_id": "max_verstappen",
+    "driver": "VER",
+    "team": "red_bull",
+    "grid": null,
+    "p": 0.38814,
+    "recent": [
+     1,
+     2,
+     1,
+     4,
+     1
+    ]
+   },
+   {
+    "driver_id": "antonelli",
+    "driver": "ANT",
+    "team": "mercedes",
+    "grid": null,
+    "p": 0.271563,
+    "recent": [
+     3,
+     5,
+     4,
+     1,
+     3
+    ]
+   },
+   {
+    "driver_id": "norris",
+    "driver": "NOR",
+    "team": "mclaren",
+    "grid": null,
+    "p": 0.125667,
+    "recent": [
+     5,
+     1,
+     2,
+     5,
+     4
+    ]
+   },
+   {
+    "driver_id": "piastri",
+    "driver": "PIA",
+    "team": "mclaren",
+    "grid": null,
+    "p": 0.06141,
+    "recent": [
+     13,
+     6,
+     3,
+     3,
+     2
+    ]
+   },
+   {
+    "driver_id": "russell",
+    "driver": "RUS",
+    "team": "mercedes",
+    "grid": null,
+    "p": 0.051125,
+    "recent": [
+     6,
+     4,
+     9,
+     2,
+     5
+    ]
+   },
+   {
+    "driver_id": "hamilton",
+    "driver": "HAM",
+    "team": "ferrari",
+    "grid": null,
+    "p": 0.034652,
+    "recent": [
+     2,
+     9,
+     7,
+     6,
+     6
+    ]
+   },
+   {
+    "driver_id": "leclerc",
+    "driver": "LEC",
+    "team": "ferrari",
+    "grid": null,
+    "p": 0.032188,
+    "recent": [
+     4,
+     8,
+     10,
+     7,
+     7
+    ]
+   },
+   {
+    "driver_id": "hadjar",
+    "driver": "HAD",
+    "team": "red_bull",
+    "grid": null,
+    "p": 0.014609,
+    "recent": [
+     9,
+     3,
+     15,
+     8,
+     8
+    ]
+   },
+   {
+    "driver_id": "lawson",
+    "driver": "LAW",
+    "team": "rb",
+    "grid": null,
+    "p": 0.002794,
+    "recent": [
+     7,
+     7,
+     14,
+     9,
+     13
+    ]
+   },
+   {
+    "driver_id": "gasly",
+    "driver": "GAS",
+    "team": "alpine",
+    "grid": null,
+    "p": 0.002207,
+    "recent": [
+     17,
+     14,
+     5,
+     14,
+     9
+    ]
+   },
+   {
+    "driver_id": "colapinto",
+    "driver": "COL",
+    "team": "alpine",
+    "grid": null,
+    "p": 0.001912,
+    "recent": [
+     15,
+     13,
+     6,
+     13,
+     11
+    ]
+   },
+   {
+    "driver_id": "arvid_lindblad",
+    "driver": "LIN",
+    "team": "rb",
+    "grid": null,
+    "p": 0.001684,
+    "recent": [
+     null,
+     11,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "driver_id": "bortoleto",
+    "driver": "BOR",
+    "team": "audi",
+    "grid": null,
+    "p": 0.001371,
+    "recent": [
+     8,
+     16,
+     12,
+     10,
+     null
+    ]
+   },
+   {
+    "driver_id": "hulkenberg",
+    "driver": "HUL",
+    "team": "audi",
+    "grid": null,
+    "p": 0.001311,
+    "recent": [
+     14,
+     10,
+     11,
+     12,
+     12
+    ]
+   },
+   {
+    "driver_id": "sainz",
+    "driver": "SAI",
+    "team": "williams",
+    "grid": null,
+    "p": 0.00131,
+    "recent": [
+     12,
+     19,
+     8,
+     15,
+     14
+    ]
+   },
+   {
+    "driver_id": "bearman",
+    "driver": "BEA",
+    "team": "haas",
+    "grid": null,
+    "p": 0.001246,
+    "recent": [
+     null,
+     17,
+     13,
+     11,
+     10
+    ]
+   },
+   {
+    "driver_id": "alonso",
+    "driver": "ALO",
+    "team": "aston_martin",
+    "grid": null,
+    "p": 0.001185,
+    "recent": [
+     null,
+     12,
+     19,
+     null,
+     16
+    ]
+   },
+   {
+    "driver_id": "albon",
+    "driver": "ALB",
+    "team": "williams",
+    "grid": null,
+    "p": 0.001179,
+    "recent": [
+     11,
+     15,
+     null,
+     17,
+     17
+    ]
+   },
+   {
+    "driver_id": "rafael_camara",
+    "driver": "CAM",
+    "team": "haas",
+    "grid": null,
+    "p": 0.001135,
+    "recent": [
+     20,
+     16,
+     16,
+     15
+    ]
+   },
+   {
+    "driver_id": "stroll",
+    "driver": "STR",
+    "team": "aston_martin",
+    "grid": null,
+    "p": 0.001119,
+    "recent": [
+     null,
+     null,
+     17,
+     null,
+     18
+    ]
+   },
+   {
+    "driver_id": "perez",
+    "driver": "PER",
+    "team": "cadillac",
+    "grid": null,
+    "p": 0.001105,
+    "recent": [
+     16,
+     18,
+     null,
+     18,
+     19
+    ]
+   },
+   {
+    "driver_id": "bottas",
+    "driver": "BOT",
+    "team": "cadillac",
+    "grid": null,
+    "p": 0.00109,
+    "recent": [
+     null,
+     null,
+     18,
+     19,
+     null
+    ]
+   }
+  ]
  }
 }
