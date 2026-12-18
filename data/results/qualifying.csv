@@ -3933,3 +3933,25 @@ season,round,race,date,circuit,driver,driver_id,team,quali_position,q1,q2,q3
 2026,22,Qatar Grand Prix,2026-11-29,losail,RUS,russell,mercedes,1,,,
 2026,22,Qatar Grand Prix,2026-11-29,losail,SAI,sainz,williams,17,,,
 2026,22,Qatar Grand Prix,2026-11-29,losail,STR,stroll,aston_martin,20,,,
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,ALB,albon,williams,17,1:26.102,,
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,ALO,alonso,aston_martin,19,1:26.513,,
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,ANT,antonelli,mercedes,2,1:25.142,1:24.692,1:24.073
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,LIN,arvid_lindblad,rb,9,1:25.171,1:24.713,1:24.966
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,BEA,bearman,haas,14,1:25.602,1:25.548,
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,BOR,bortoleto,audi,16,1:25.476,,
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,BOT,bottas,cadillac,21,1:26.851,,
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,COL,colapinto,alpine,13,1:25.738,1:25.320,
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,GAS,gasly,alpine,11,1:25.503,1:25.169,
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,HAD,hadjar,red_bull,1,1:24.544,1:24.110,1:23.956
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,HAM,hamilton,ferrari,6,1:25.000,1:24.578,1:24.225
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,HUL,hulkenberg,audi,12,1:25.414,1:25.210,
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,LAW,lawson,rb,10,1:25.375,1:25.053,1:25.219
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,LEC,leclerc,ferrari,8,1:24.980,1:24.648,1:24.390
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,VER,max_verstappen,red_bull,4,1:24.635,1:24.171,1:24.164
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,NOR,norris,mclaren,7,1:25.303,1:24.534,1:24.309
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,PER,perez,cadillac,22,1:26.994,,
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,PIA,piastri,mclaren,5,1:25.028,1:24.360,1:24.222
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,CAM,rafael_camara,haas,18,1:26.458,,
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,RUS,russell,mercedes,3,1:24.965,1:24.495,1:24.160
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,SAI,sainz,williams,15,1:26.051,1:25.801,
+2026,23,Abu Dhabi Grand Prix,2026-12-06,yas_marina,STR,stroll,aston_martin,20,1:26.810,,
