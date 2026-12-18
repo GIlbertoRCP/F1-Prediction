@@ -16,10 +16,20 @@ f1_cache/
 *.pkl
 *.parquet
 
-# Local scratch and logs
+# Local scratch, editor/agent config, and logs
+.claude/
+.impeccable/
 _to_delete/
 *.log
 log_*.txt
+
+# Generated data offloaded to the `data` branch (run `git checkout origin/data -- ...` or CI to populate locally)
+data/predictions/backtest.jsonl
+data/results/races.csv
+data/results/qualifying.csv
+data/results/sprints.csv
+data/telemetry/practice_features.csv
+site/data/races/
 
 # OS
 .DS_Store

@@ -3,7 +3,7 @@
 
 import { initCommandPalette } from "./cmdk.js";
 import { buildLeftJumpRail, initDeck, onStationEnter, refreshDeckStations } from "./deck.js";
-import { initCardGlow, initReticle, playBootSweep, sfx } from "./fx.js";
+import { initReticle, playBootSweep, sfx } from "./fx.js";
 import { fetchOpenF1Snapshot, renderTelemetryStrip, resolveActiveGP, startFreshnessWatcher } from "./live.js";
 import { colour } from "./names.js";
 import { initStage, stage } from "./stage3d.js";
@@ -78,7 +78,6 @@ function syncHeroCircuit(meta, forecast, record, openf1Snap = null) {
 /* ---------- boot ---------- */
 (async function main() {
   initReticle();
-  initCardGlow();
   const stageReady = initStage();
   let openf1Snap = null;
 

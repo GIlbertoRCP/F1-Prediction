@@ -87,9 +87,10 @@ scripts/         data download (results, practice laps, circuit outlines)
 data/            results, prediction logs (data/predictions), practice features, championship backtest
 reports/         every evaluation, including the ideas that did not work
 tests/           Python and JavaScript tests
-archive/         the original XGBRanker, kept so its old predictions can still be scored
 .github/         the jobs that keep the site current and draw the circuit outlines
 ```
+
+Large generated datasets (`data/results/races.csv`, `qualifying.csv`, `sprints.csv`, `data/predictions/backtest.jsonl`, `data/telemetry/practice_features.csv`, and `site/data/races/*.json`) live on the orphan `data` branch to keep `main` fast and lean. Run `python3 scripts/sync_data.py` after cloning if you want to rebuild or evaluate locally.
 
 ## Limits worth knowing
 
@@ -154,12 +155,3 @@ python3 -m unittest discover -s tests     # run the tests
 
 `--predictions` expects a CSV with columns `season, round, driver_id, win_prob`. Baselines: uniform, a grid-slot prior ("the pole sitter wins"), team/driver form only, and grid plus form.
 
-### The original XGBRanker, scored against the same baselines
-
-The first version of the project (an XGBoost ranker on engineered telemetry features) is archived in `archive/xgb_ranker/`. Its 2026 predictions are kept in `data/model_scores/` and can still be scored with:
-
-```bash
-python3 -m evaluation.run --scores fixed=data/model_scores/xgb_ranker_2026.csv legacy=data/model_scores/xgb_ranker_2026_legacy.csv
-```
-
-See `reports/baselines.md` for how it compares. The sprint-weekend detection bug that "legacy" reproduces is described in `archive/xgb_ranker/OLD_README.md`.

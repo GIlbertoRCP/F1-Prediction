@@ -22,33 +22,6 @@ const COMPOUND_COLOR = {
   WET: "#3b82f6",
 };
 
-/** Renders a glowing S1 (Amber) / S2 (Crimson) / S3 (Cyan) SVG circuit blueprint with animated lapping pulse. */
-function renderCircuitBlueprintSVG(cid, label = "") {
-  const c = cid && store.circuits ? store.circuits[cid] : null;
-  if (!c || !c.d) {
-    return `<div class="hq-map-empty"><span>3D CIRCUIT LINK READY</span><small>${esc(label || "ACTIVE GRAND PRIX")}</small></div>`;
-  }
-  const pad = 46;
-  const [sx, sy] = c.start || [c.w / 2, c.h / 2];
-  return `
-    <div class="hq-map-box">
-      <svg class="hq-map-svg" viewBox="${-pad} ${-pad} ${c.w + pad * 2} ${c.h + pad * 2}" role="img" aria-label="Circuit telemetry map ${esc(label)}">
-        <path class="hqm-bed" d="${c.d}"/>
-        <path class="hqm-s1" d="${c.d}" pathLength="100" stroke-dasharray="33.4 100" stroke-dashoffset="0"/>
-        <path class="hqm-s2" d="${c.d}" pathLength="100" stroke-dasharray="33.4 100" stroke-dashoffset="-33.3"/>
-        <path class="hqm-s3" d="${c.d}" pathLength="100" stroke-dasharray="33.5 100" stroke-dashoffset="-66.6"/>
-        <path class="hqm-pulse" d="${c.d}" pathLength="100"/>
-        <circle class="hqm-sf" cx="${sx}" cy="${sy}" r="14"/>
-      </svg>
-      <div class="hq-map-legend">
-        <span><i style="background:var(--yellow)"></i>S1</span>
-        <span><i style="background:var(--red-text)"></i>S2</span>
-        <span><i style="background:var(--cyan)"></i>S3</span>
-        <span class="hq-map-name">${esc((label || cid).replace(/_/g, " ").toUpperCase())}</span>
-      </div>
-    </div>`;
-}
-
 /** Pure aggregator turning raw OpenF1 session feeds into structured HQ telemetry panels. */
 function compileHQTelemetry({ session, drivers = [], laps = [], stints = [], positions = [], weather = [], raceControl = [], teamRadio = [] }) {
   const isRaceLike = /race|sprint$/i.test(String(session?.session_name || "")) && !/qualifying|shootout/i.test(String(session?.session_name || ""));

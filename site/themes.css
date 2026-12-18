@@ -26,23 +26,7 @@ body {
   background: var(--paper);
 }
 
-/* ---------- 1. Strip All Vibecode Effects ---------- */
-.stage-scanlines,
-.hud-corners {
-  display: none !important;
-}
-
-.hq-card::before,
-.dt-panel::before,
-.dt-mcard::before,
-.garage-card::before,
-.ct-card::before,
-.ov-card::before,
-.duel-pod::before,
-.style-kpi::before {
-  display: none !important;
-}
-
+/* ---------- 1. Strip All Vibecode Glows ---------- */
 #rail-progress,
 .rail-stop.active .rs-tick,
 .lr-prog,
@@ -54,7 +38,6 @@ body {
 .dt-microbars .mb-dnf,
 .lm-svg,
 .dom-svg,
-.sc-watch-dot,
 .pulse-dot,
 .circuit .car {
   box-shadow: none !important;
@@ -501,7 +484,6 @@ body {
 }
 
 /* ---------- 8. Forecast Tower, Contenders & Replay 85/15 Hybrid Unification ---------- */
-.ct-name,
 .tower .rk,
 .tower .code,
 .tower .pct {
@@ -509,7 +491,6 @@ body {
   font-style: normal !important;
   font-variant-numeric: tabular-nums;
 }
-.ct-name { font-weight: 500 !important; letter-spacing: .06em; }
 .tower {
   background: transparent !important;
   border: 0 !important;

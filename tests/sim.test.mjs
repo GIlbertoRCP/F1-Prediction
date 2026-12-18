@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { utilities, winProbs, simulate, summarize } from "../site/sim.js";
 
-const page = JSON.parse(fs.readFileSync(new URL("../site/data/races/2026-16.json", import.meta.url)));
+const page = JSON.parse(fs.readFileSync(new URL("./fixtures/sample-race.json", import.meta.url)));
 const sim = page.simulator;
 const published = Object.fromEntries(page.predictions.map((p) => [p.driver_id, p]));
 
